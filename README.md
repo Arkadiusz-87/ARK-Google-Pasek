@@ -6,7 +6,7 @@
 
 Otwieraj Gmaila, Dysk, Gemini i NotebookLM prosto ze strony głównej Google. Wybierz ulubione aplikacje z katalogu **40 usług**, ustaw kolejność skrótów i zdecyduj, gdzie ma się pojawić pasek.
 
-**[Pobierz rozszerzenie 2.0.0 w pliku ZIP](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-2.0.0.zip)** · [Zgłoś problem](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues)
+**[Pobierz rozszerzenie 2.0.0 w pliku ZIP](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-2.0.0.zip)** · [Przeglądaj kod](rozszerzenie/) · [Zgłoś problem](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues)
 
 ## Instalacja w Chrome i Brave
 
@@ -17,7 +17,7 @@ Otwieraj Gmaila, Dysk, Gemini i NotebookLM prosto ze strony głównej Google. Wy
 5. Otwórz menu rozszerzeń pod ikoną puzzla i przypnij **ARK • Pasek aplikacji Google**.
 6. Odśwież [google.com](https://www.google.com/) lub [google.pl](https://www.google.pl/). Kliknij ikonę ARK na pasku przeglądarki, żeby otworzyć ustawienia.
 
-Paczka zawiera pełny kod źródłowy, ikony i instrukcję. Jeśli pobierasz całe repozytorium przez **Code → Download ZIP**, rozpakuj również znajdujący się w środku plik `ARK-Google-Pasek-2.0.0.zip`.
+Do instalacji użyj paczki **ARK-Google-Pasek-2.0.0.zip**. Zawiera pełny kod źródłowy, ikony PNG wymagane przez przeglądarkę oraz instrukcję. W katalogu [rozszerzenie](rozszerzenie/) możesz przejrzeć kod i projekt ikony SVG. Same pliki z tego katalogu wymagają uzupełnienia folderu `icons` o cztery pliki PNG z paczki. Jeśli pobierasz całe repozytorium przez **Code → Download ZIP**, rozpakuj również znajdujący się w środku plik `ARK-Google-Pasek-2.0.0.zip`.
 
 <details>
 <summary>Suma kontrolna SHA-256 paczki 2.0.0</summary>
