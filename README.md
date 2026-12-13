@@ -1,5 +1,10 @@
 # ARK • Pasek aplikacji Google
 
+> [!NOTE]
+> **PL:** Ten projekt powstał na mój własny użytek, z pomocą AI. Nie testowałem go we wszystkich konfiguracjach. Udostępniam go bez gwarancji; korzystasz na własną odpowiedzialność.
+>
+> **EN:** I built this project for my own use with help from AI. I haven’t tested it in every setup. It’s provided as-is, without warranty; use it at your own risk.
+
 ![Wersja 2.2.0](https://img.shields.io/badge/wersja-2.2.0-22695d)
 ![Chrome i Brave](https://img.shields.io/badge/Chrome%20%2B%20Brave-Manifest%20V3-355379)
 ![Polski interfejs](https://img.shields.io/badge/interfejs-PL-805ad5)
