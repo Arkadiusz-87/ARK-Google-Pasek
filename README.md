@@ -13,7 +13,7 @@ Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK p
 
 **[Pobierz ZIP 2.2.2](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-2.2.2.zip)** · [Kod rozszerzenia](rozszerzenie/) · [Pełna instrukcja](rozszerzenie/INSTRUKCJA.txt) · [Zgłoś problem](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues)
 
-![Porównanie: oryginalny pasek Google z 2011 i wersja ARK z 2026 wraz z menu ustawień](docs/pasek-google-2011-2026.png)
+![Porównanie: oryginalny pasek Google z 2011 i wersja ARK z 2026 wraz z menu ustawień](docs/pasek-google-2011-2026.jpg)
 
 ## Co jest w 2.2.2?
 
