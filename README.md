@@ -15,6 +15,14 @@ Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK p
 
 ![Porównanie: oryginalny pasek Google z 2011 i wersja ARK z 2026 wraz z menu ustawień](docs/pasek-google-2011-2026.png)
 
+## Wersja testowa 2.2.1
+
+**[Pobierz ZIP 2.2.1 TEST](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/testy/ARK-Google-Pasek-2.2.1-TEST.zip)**
+
+W zakładce **Menu i GitHub** wybierz **Pozycja menu → Na środku paska** oraz **Ikona menu → Kolorowe G**. Przycisk otwiera oryginalne menu Google, a skróty są po obu jego stronach. Możesz też wybrać dziewięć kropek.
+
+To paczka do ręcznego wypróbowania. Wbudowane sprawdzanie aktualizacji nadal wskazuje wyłącznie wydania stabilne z głównego katalogu repozytorium.
+
 ## Co jest w 2.2.0?
 
 - **Dwa style:** kafelki lub **Klasyczny 2011** z ikonami obok nazw. Tryb klasyczny może być na samej górze strony.
