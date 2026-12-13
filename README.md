@@ -49,10 +49,6 @@ Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK d
 2. Włącz **Tryb programisty**, wybierz **Załaduj rozpakowane** i wskaż folder zawierający `manifest.json`.
 3. Odśwież stronę Google. Jeśli używasz starszego skryptu paska w Tampermonkey lub Stylusie, wyłącz go, żeby nie wyświetlały się dwa paski.
 
-**Przejście z 2.x na 0.0.1 jest ręczne.** Zastąp pliki w dotychczasowym folderze i przeładuj rozszerzenie. Nie odinstalowuj go, jeśli chcesz zachować ustawienia. Przycisk **Przywróć domyślne** zastosuje nowy układ i listę aplikacji, pozostawiając wybrany język.
-
-Seria publiczna zaczyna się od **0.0.1**. Kolejne wydania to **0.0.2**, **0.0.3** itd. W zakładce **Aktualizacje** można sprawdzić nowe paczki na żądanie. Rozszerzenie nie instaluje ich automatycznie.
-
 ## Nagłówek Google
 
 W **Wygląd i menu** możesz ukryć Gmail i Grafikę w nagłówku. W trybie drugiej belki ARK możesz też osobno ukryć oryginalne dziewięć kropek. Avatar i przycisk G na pasku pozostają dostępne. Obie opcje są domyślnie wyłączone.
