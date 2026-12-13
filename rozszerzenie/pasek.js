@@ -60,15 +60,29 @@
     .tray:not(.wrap) .dots.end{right:0}
     .tray.wrap .dots.start{top:0}
     .tray.wrap .dots.end{bottom:0}
+    .tray.split {display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);
+      width:100%; align-items:center;overflow:visible;scroll-snap-type:none}
+    .classic .tray.split {column-gap:var(--space);row-gap:0;padding-block:0;min-height:42px}
+    .split .dots.center {width:44px;height:44px;background:transparent}
+    .wing {display:flex; min-width:0; gap:inherit; align-items:center;
+      overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+      overscroll-behavior-x:contain}
+    .classic .wing {gap:var(--space)}
+    .wing.left > :first-child {margin-inline-start:auto}
+    .split.wrap .wing {flex-wrap:wrap;max-height:42vh;overflow-y:auto}
+    .split.wrap .wing.left {justify-content:flex-end}
+    .split.wrap .wing.left > :first-child {margin-inline-start:0}
+    .tray.split.no-menu {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     @media(pointer:coarse){.classic a{min-height:44px}}
     @media(prefers-reduced-motion:reduce) {a{transition:none} a:is(:hover,:focus-visible){transform:none}}
   `);
   shadow.adoptedStyleSheets=[css];
   const scheme=matchMedia('(prefers-color-scheme: dark)');
-  let state, tray, nav, dotSlot, token=0;
+  let state, tray, nav, dotSlot, wings, token=0;
   function refreshDots(){
-    ARKDots.attach(host.isConnected && dotSlot ? dotSlot : null,
-      state.layout==='classic',nav.classList.contains('light'));
+    const active=host.isConnected && state.enabled && isHome();
+    ARKDots.attach(active ? dotSlot : null,state.layout==='classic',nav.classList.contains('light'),
+      active ? state.dotsIcon : 'dots',active && state.dots==='native', wings ?? []);
   }
   function color() {
     if (!nav) return;
@@ -126,15 +140,23 @@
       nav.setAttribute('aria-label','Ulubione aplikacje Google');
       tray=document.createElement('div');
       tray.className='tray';
-      dotSlot=null;
+      dotSlot=null;wings=null;
+      tray.classList.toggle('split',state.dots==='center');
       if(state.dots!=='native'){
         dotSlot=document.createElement('span');
         dotSlot.className='dots '+state.dots;
         dotSlot.setAttribute('aria-hidden','true');
         dotSlot.hidden=true;
         if(state.dots==='start')tray.append(dotSlot);
+        if(state.dots==='center'){
+          wings=['left','right'].map(side=>{
+            const wing=document.createElement('div');wing.className='wing '+side;return wing;
+          });
+          tray.append(wings[0],dotSlot,wings[1]);
+          tray.classList.add('no-menu');
+        }
       }
-      for (const id of state.apps) {
+      for (const [index,id] of state.apps.entries()) {
         const app=byId.get(id);
         const a=document.createElement('a');
         a.href=app.url;
@@ -148,12 +170,16 @@
           label.textContent=app.name;
           a.append(label);
         }
-        tray.append(a);
+        (wings ? wings[index<Math.ceil(state.apps.length/2)?0:1] : tray).append(a);
       }
       if(state.dots==='end')tray.append(dotSlot);
       nav.append(tray);
       shadow.replaceChildren(nav);
       tray.scrollLeft=prior;
+      if(wings)requestAnimationFrame(()=>{
+        const left=wings?.[0];
+        if(left)left.scrollLeft=left.scrollWidth;
+      });
     }
     color();
     const classic=state.layout==='classic';
@@ -162,7 +188,7 @@
     nav.classList.toggle('underlined',classic && state.underline);
     tray.classList.toggle('wrap',state.wrap);
     tray.classList.toggle('bottom',state[field(state,'place')]==='bottom');
-    for (const side of ['left','center','right']) tray.classList.toggle(side,align===side);
+    for (const side of ['left','center','right']) tray.classList.toggle(side,!wings && align===side);
     nav.style.justifyContent=({left:'flex-start',center:'center',right:'flex-end'})[align];
     nav.style.setProperty('--size',(classic?state.classicSize:state.size)+'px');
     nav.style.setProperty('--text-size',state.classicFont+'px');

@@ -46,14 +46,15 @@ const ARKGoogle = (() => {
   ].map(([id,name,path,y]) => ({id,name,url:'https://'+path,y}));
   const byId = new Map(catalog.map(app=>[app.id, app]));
   const defaults = {
-    enabled:true, apps:catalog.slice(0,10).map(a=>a.id), place:'bottom', align:'center',
-    size:36, width:86, gap:16, radius:26, labels:true, newTab:true, theme:'dark', wrap:false,
-    dots:'end', layout:'tiles', classicSize:16, classicFont:13, classicSpace:4, classicGap:0,
-    classicPlace:'above', classicAlign:'left', underline:true
+    enabled:true, apps:['gmail','drive','gemini','notebook','youtube','calendar','maps','docs','translate','keep'],
+    place:'bottom', align:'center', size:36, width:86, gap:16, radius:26, labels:true,
+    newTab:false, theme:'dark', wrap:false, dots:'center', dotsIcon:'google', layout:'classic',
+    classicSize:24, classicFont:12, classicSpace:10, classicGap:0,
+    classicPlace:'above', classicAlign:'center', underline:false
   };
   const ranges = {size:[24,64],width:[56,136],gap:[0,120],radius:[0,48],
     classicSize:[12,24],classicFont:[11,17],classicSpace:[0,24],classicGap:[0,120]};
-  const choices = {dots:['native','start','end'],layout:['tiles','classic'],classicPlace:['above','top','middle','bottom'],
+  const choices = {dots:['native','start','center','end'],dotsIcon:['dots','google'],layout:['tiles','classic'],classicPlace:['above','top','middle','bottom'],
     classicAlign:['left','center','right'],place:['top','middle','bottom'],align:['left','center','right'],theme:['dark','light','auto']};
   function normalize(value) {
     const raw = value && typeof value === 'object' ? value : {};
@@ -63,6 +64,8 @@ const ARKGoogle = (() => {
       if (typeof v==='boolean' && typeof raw[k]==='boolean') s[k]=raw[k];
     }
     for (const [k,allowed] of Object.entries(choices)) if (allowed.includes(raw[k])) s[k]=raw[k];
+    // Profile zapisane przed dodaniem wyboru ikony zachowują dziewięć kropek.
+    if (!Object.hasOwn(raw,'dotsIcon') && ['start','end','native'].includes(raw.dots)) s.dotsIcon='dots';
     for (const [k,[min,max]] of Object.entries(ranges)) {
       if (Number.isFinite(raw[k])) s[k]=Math.max(min, Math.min(max, Math.round(raw[k])));
     }

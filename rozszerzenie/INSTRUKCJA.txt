@@ -1,15 +1,15 @@
-﻿ARK • Pasek aplikacji Google 2.2.0
+﻿ARK • Pasek aplikacji Google 2.2.2
 Rozszerzenie dla komputerowych wersji Brave i Chrome
 
-Nowości w wersji 2.2.0
+Nowości w wersji 2.2.2
 
-Kliknij ikonę ARK i otwórz zakładkę „Menu i GitHub”.
+1. Menu aplikacji i domyślny układ
 
-1. Dziewięć kropek
-
-• Domyślnie oryginalny przycisk aplikacji Google pojawia się za ostatnim skrótem. Możesz go przenieść przed pierwszy skrót lub przywrócić w nagłówku Google.
-• Kliknięcie otwiera menu Google dla bieżącego konta. Rozszerzenie dopasowuje położenie menu do wolnego miejsca nad lub pod paskiem. Nie pobiera zawartości menu.
-• Jeśli wyłączysz pasek lub usuniesz wszystkie skróty, przycisk wróci do Google. Gdy układ strony ulegnie zmianie i menu nie będzie działało prawidłowo, wybierz „W nagłówku Google” i odśwież stronę.
+• Domyślnie: Klasyczny 2011, na samej górze, wyrównanie do środka, ciemny motyw.
+• Ikony 24 px, tekst 12 px, odstęp między linkami 10 px, odstęp w pionie 0 px. Bez podkreślenia nazw i bez zawijania. Skróty otwierają się w bieżącej karcie.
+• Kolejność: Gmail, Dysk, Gemini, NotebookLM, YouTube | kolorowe G w kółku | Kalendarz, Mapy, Dokumenty, Tłumacz, Keep.
+• Kliknij ikonę ARK → „Menu i GitHub”, by niezależnie zmienić pozycję i ikonę przycisku. Zarówno G, jak i dziewięć kropek otwierają oryginalne menu Google. Gdy ukryjesz pasek lub usuniesz wszystkie skróty, wraca oryginalny przycisk.
+• Aktualizacja nie nadpisuje zapisanych ustawień. Aby zastosować cały nowy układ, kliknij „Przywróć domyślne”. Spowoduje to również przywrócenie domyślnej listy aplikacji.
 
 2. Aktualizacje z GitHuba
 

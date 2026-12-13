@@ -64,14 +64,21 @@
     </section>
     <section id="more" hidden aria-label="Menu Google i aktualizacje">
       <h2><span class="dot-grid" aria-hidden="true"></span>Menu aplikacji Google</h2>
-      <div class="row"><label for="dots">Dziewięć kropek</label>
+      <div class="row"><label for="dots">Pozycja menu</label>
         <select id="dots">
           <option value="native">W nagłówku Google</option>
           <option value="start">Na początku paska</option>
+          <option value="center">Na środku paska</option>
           <option value="end">Na końcu paska</option>
         </select>
       </div>
-      <p>Oryginalny przycisk otwiera Twoje menu Google. Gdy ukryjesz pasek, kropki wrócą na swoje miejsce.</p>
+      <div class="row"><label for="dotsIcon">Ikona menu</label>
+        <select id="dotsIcon">
+          <option value="dots">9 kropek</option>
+          <option value="google">Kolorowe G</option>
+        </select>
+      </div>
+      <p>W pozycji „Na środku paska” skróty są rozmieszczone po obu stronach przycisku. Obie ikony otwierają oryginalne menu Google. Po ukryciu paska wraca oryginalny przycisk.</p>
       <hr>
       <h2>Aktualizacje <span id="version"></span></h2>
       <div id="actions"><button id="check">Sprawdź na GitHubie</button>

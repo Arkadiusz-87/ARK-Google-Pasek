@@ -33,7 +33,7 @@
       $(id+'Tab').setAttribute('aria-pressed',String(id===name));
     }
   };
-  $('dots').onchange=()=>{s.dots=$('dots').value;save();};
+  for(const k of ['dots','dotsIcon']) $(k).onchange=()=>{s[k]=$(k).value;save();};
   const titles={size:'Rozmiar ikon',width:'Szerokość skrótu',gap:'Odstęp w pionie',radius:'Zaokrąglenie',
     classicSize:'Rozmiar ikon',classicFont:'Rozmiar tekstu',classicSpace:'Odstęp między linkami',classicGap:'Odstęp w pionie'};
   for (const [k,[min,max]] of Object.entries(ranges)) {
@@ -171,7 +171,7 @@
   function refresh() {
     for(const k of flags) $(k).checked=s[k];
     showLayout();
-    $('dots').value=s.dots;
+    for(const k of ['dots','dotsIcon']) $(k).value=s[k];
     for(const k of Object.keys(ranges)) {
       $(k).value=s[k];$(k+'Value').value=s[k]+' px';
       $(k).setAttribute('aria-valuetext',s[k]+' px');

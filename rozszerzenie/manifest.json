@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ARK • Pasek aplikacji Google",
   "description": "Skróty na stronie głównej Google. Wybierz kafelki lub pasek w stylu 2011 roku z ikonami po lewej stronie nazw.",
-  "version": "2.2.0",
+  "version": "2.2.2",
   "minimum_chrome_version": "105",
   "permissions": ["storage"],
   "icons": {
