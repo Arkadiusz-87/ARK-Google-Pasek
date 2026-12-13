@@ -32,3 +32,6 @@ html body [data-ark-google-icon] > svg[data-ark-google-logo] {
   transform:translate(-50%,-50%) !important; width:21px !important; height:21px !important;
   margin:0 !important; pointer-events:none !important;
 }
+
+/* Nie chowaj przeniesionego przycisku ani otwartego, oryginalnego menu. */
+html body [data-ark-header-hide]:not([data-ark-google-dots]):not([aria-expanded="true"]) {display:none !important}

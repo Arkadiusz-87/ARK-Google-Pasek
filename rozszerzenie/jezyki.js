@@ -621,7 +621,9 @@ const ARKLang=(()=>{
     "Password Manager",
     "Passwortmanager",
     "Gestionnaire de mots de passe"
-  ]
+  ],
+"Ukryj Gmail i Grafikę w nagłówku": ["Hide Gmail and Images in the header", "Gmail und Bilder im Kopfbereich ausblenden", "Masquer Gmail et Images dans l’en-tête"],
+"Ukryj oryginalne kropki w nagłówku": ["Hide the original dots in the header", "Originale Punkte im Kopfbereich ausblenden", "Masquer les points d’origine dans l’en-tête"]
 };
   const languages=['pl','en','de','fr'];
   const pick=(lang,key,params={})=>{

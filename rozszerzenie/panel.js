@@ -43,6 +43,7 @@
       :'Ikona otwiera oryginalne menu Google. Po ukryciu paska przycisk wraca do nagłówka.');
     $('dots').options[0].disabled=s.menuMode==='strip';
     $('dots').value=menuPosition(s);
+    $('hideHeaderMenuRow').hidden=s.menuMode!=='strip';
     syncAlignment();
   }
   for(const k of ['dots','dotsIcon','menuMode']) $(k).onchange=()=>{s[k]=$(k).value;menuHint();save();};
@@ -62,7 +63,7 @@
     row.append(label,input,out);
     $('sliders').append(row);
   }
-  const flags=['labels','underline','newTab','enabled','wrap'];
+  const flags=['labels','underline','newTab','enabled','wrap','hideHeaderLinks','hideHeaderMenu'];
   function power(){ $('powerLabel').textContent=t(s.enabled?'Włączony':'Wyłączony'); }
   for(const k of flags) $(k).onchange=()=>{
     s[k]=$(k).checked;

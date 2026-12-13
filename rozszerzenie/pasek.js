@@ -139,6 +139,32 @@
   shadow.adoptedStyleSheets=[css];
   const scheme=matchMedia('(prefers-color-scheme: dark)');
   let state, tray, nav, dotSlot, wings, more, token=0;
+  const headerLinks='a[href*="mail.google.com"],a[href*="gmail.com"],a[href*="/imghp"]';
+  const googleHost=/^(?:www\.)?google\.(?:com|pl|de|fr|co\.uk)$/i;
+  const gmailHost=/^(?:mail\.google\.com|(?:www\.)?gmail\.com)$/i;
+  let hiddenItems=new Set();
+  function markHeader(){
+    const next=new Set();
+    if(host.isConnected && state?.enabled && isHome()){
+      if(state.hideHeaderLinks){
+        for(const a of document.querySelectorAll(headerLinks)){
+          if(a.closest('main,footer,[role="main"],[role="contentinfo"]'))continue;
+          try {
+            const url=new URL(a.href);
+            if(url.protocol==='https:' && (gmailHost.test(url.hostname) ||
+               (googleHost.test(url.hostname) && /^\/imghp\/?$/.test(url.pathname))))next.add(a);
+          } catch {}
+        }
+      }
+      if(state.hideHeaderMenu && state.menuMode==='strip'){
+        const button=ARKDots.locate();
+        if(button)next.add(button);
+      }
+    }
+    for(const item of hiddenItems)if(!next.has(item))item.removeAttribute('data-ark-header-hide');
+    for(const item of next)if(!item.hasAttribute('data-ark-header-hide'))item.setAttribute('data-ark-header-hide','');
+    hiddenItems=next;
+  }
   function refreshDots(){
     const active=host.isConnected && state.enabled && isHome();
     if(more){ARKDots.attach(null);return;}
@@ -153,7 +179,7 @@
   scheme.addEventListener('change',()=>{if(state){color();refreshDots();}});
 
   function position() {
-    if (!state?.enabled || !state.apps.length || !isHome()) {ARKDots.attach(null);more?.close();host.remove();return;}
+    if (!state?.enabled || !state.apps.length || !isHome()) {ARKDots.attach(null);more?.close();host.remove();markHeader();return;}
     const footer=document.querySelector('[role="contentinfo"],footer');
     const form=document.querySelector('form[role="search"],form[action="/search"]');
     const classic=state.layout==='classic';
@@ -181,7 +207,7 @@
     if(!anchor || anchor===host || host.contains(anchor))return;
     nav.style.paddingBlock=classic?gap+' 0px':'10px '+gap;
     if(anchor.previousElementSibling!==host)anchor.before(host);
-    refreshDots();
+    refreshDots();markHeader();
   }
   function apply(value) {
     const next=normalize(value);
@@ -269,7 +295,13 @@
   let pending=false;
   const observer=new MutationObserver(()=>{
     if (pending || !state?.enabled || !state.apps.length) return;
-    if (host.isConnected && isHome()) return;
+    if(host.isConnected && isHome()){
+      if(state.hideHeaderLinks || (state.hideHeaderMenu && state.menuMode==='strip')){
+        pending=true;
+        requestAnimationFrame(()=>{pending=false;markHeader();});
+      }
+      return;
+    }
     pending=true;
     requestAnimationFrame(()=>{pending=false; position();});
   });

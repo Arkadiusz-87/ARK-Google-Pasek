@@ -48,7 +48,7 @@ const ARKGoogle = (() => {
   const defaults = {
     enabled:true, apps:['gmail','drive','gemini','notebook','youtube','calendar','maps','docs','translate','keep'],
     align:'center', size:36, width:86, gap:16, radius:26, labels:true,
-    newTab:false, theme:'dark', wrap:false, dots:'center', dotsIcon:'google', menuMode:'strip', language:'pl', layout:'classic',
+    newTab:false, hideHeaderLinks:false, hideHeaderMenu:false, theme:'dark', wrap:false, dots:'center', dotsIcon:'google', menuMode:'strip', language:'pl', layout:'classic',
     classicSize:24, classicFont:11, classicSpace:0, classicGap:0,
     classicAlign:'center', underline:true
   };

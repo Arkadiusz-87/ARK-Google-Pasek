@@ -51,6 +51,10 @@ Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK d
 
 Seria publiczna zaczyna się od **0.0.1**. Kolejne wydania to **0.0.2**, **0.0.3** itd. W zakładce **Aktualizacje** można sprawdzić nowe paczki na żądanie. Rozszerzenie nie instaluje ich automatycznie.
 
+## Nagłówek Google
+
+W **Wygląd i menu** możesz ukryć Gmail i Grafikę w nagłówku. W trybie drugiej belki ARK możesz też osobno ukryć oryginalne dziewięć kropek. Avatar i przycisk G na pasku pozostają dostępne. Obie opcje są domyślnie wyłączone.
+
 ## Prywatność
 
 Ustawienia zapisują się w bieżącym profilu. Ikony usług są pobierane z `ssl.gstatic.com`. Po kliknięciu **Sprawdź na GitHubie** rozszerzenie odpytuje publiczne API GitHuba, bez logowania. Projekt jest niezależny od Google.

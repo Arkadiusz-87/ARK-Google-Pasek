@@ -134,5 +134,5 @@ const ARKDots=(()=>{
   window.addEventListener('scroll',schedule,{capture:true,passive:true});
   window.addEventListener('pageshow',schedule);
   window.addEventListener('pagehide',release);
-  return {attach,geometry};
+  return {attach,geometry,locate};
 })();

@@ -6,6 +6,7 @@ PL
 3. Odśwież stronę główną Google. Kliknij ikonę ARK, by zmienić język w „Wygląd i menu”. „Przywróć domyślne” ustawia klasyczny pasek u góry z drugą belką ARK, zachowując wybrany język.
 4. Kliknij G i przewijaj drugą belkę strzałkami. Oryginalne menu nadal jest w nagłówku Google; można też przypisać je do przycisku na pasku.
 5. Kolejne ZIP-y: „Aktualizacje” → „Sprawdź na GitHubie”.
+6. W „Wygląd i menu” możesz osobno ukryć Gmail i Grafikę z nagłówka oraz oryginalne kropki, gdy używasz drugiej belki ARK. Avatar nie jest ukrywany.
 
 EN
 Extract the ZIP. In brave://extensions/ or chrome://extensions/, enable Developer mode, select Load unpacked and choose the folder containing manifest.json. From 2.x, replace the files in the original folder and reload the extension manually to keep your settings. Refresh Google, then pick English under Appearance & menu → Language. Click the G to open the second row, or select the original Google menu. Future ZIP updates are under Updates.
