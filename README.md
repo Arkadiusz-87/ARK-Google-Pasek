@@ -25,21 +25,23 @@ Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK d
 
 ## Zrzuty ekranu
 
-**Klasyczny bez drugiego rzędu**
+**Klasyczny pasek w ciemnym motywie, bez rozwiniętej belki**
 
-![Zwinięty klasyczny pasek Google](docs/klasyczny.png)
+![Klasyczny pasek Google w ciemnym motywie](docs/klasyczny.png)
 
-**Kafelki z rozwiniętą belką**
+**Klasyczny pasek w jasnym motywie, z rozwiniętą belką**
 
-![Kafelki z drugim rzędem w tej samej kapsule](docs/kafelki-menu.png)
+![Jasny klasyczny pasek z drugim rzędem skrótów](docs/klasyczny-jasny-menu.png)
 
-[Kafelki z podpisami](docs/kafelki-podpisy.png) · [Kafelki bez podpisów](docs/kafelki-bez-podpisow.png)
+**Kafelki w jasnym motywie**
 
-**Panel ustawień**
+![Kafelki z podpisami](docs/kafelki-podpisy.png)
 
-| Wygląd i menu | Rozmiary, motyw i zachowanie |
-| --- | --- |
-| ![Panel menu aplikacji Google](docs/ustawienia-menu.png) | ![Panel ustawień wyglądu paska](docs/ustawienia-wyglad.png) |
+![Kafelki z rozwiniętą drugą belką](docs/kafelki-menu.png)
+
+**Panel „Wygląd i menu”**
+
+![Ustawienia drugiej belki ARK i widoczności nagłówka Google](docs/ustawienia-menu.png)
 
 ## Instalacja i aktualizacje
 
