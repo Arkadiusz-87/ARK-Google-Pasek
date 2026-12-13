@@ -1,0 +1,19 @@
+/* Przycisk pozostaje w oryginalnym drzewie Google, razem z obsługą klawiatury. */
+html body [role="button"][data-ark-google-dots="on"] {
+  position:fixed !important;
+  inset:var(--ark-y) auto auto var(--ark-x) !important;
+  margin:0 !important;
+  width:40px !important; height:40px !important; box-sizing:border-box !important;
+  display:grid !important; place-items:center !important; padding:0 !important;
+  transform-origin:center !important; transform:scale(var(--ark-scale)) !important;
+  color:var(--ark-ink) !important; z-index:990 !important;
+  transition:background-color .15s !important;
+}
+html body [data-ark-google-dots="on"] svg {fill:currentColor !important;color:inherit !important}
+html body [data-ark-google-dots="on"]:focus-visible {outline:2px solid currentColor !important}
+html body [data-ark-google-box="on"] {
+  position:fixed !important; margin:0 !important;
+  inset:var(--ark-top,auto) auto var(--ark-bottom,auto) var(--ark-left) !important;
+  max-width:calc(100vw - 16px) !important; max-height:var(--ark-room) !important;
+  z-index:1001 !important;
+}

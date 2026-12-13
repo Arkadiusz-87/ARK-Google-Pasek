@@ -47,10 +47,14 @@ const ARKGoogle = (() => {
   const byId = new Map(catalog.map(app=>[app.id, app]));
   const defaults = {
     enabled:true, apps:catalog.slice(0,10).map(a=>a.id), place:'bottom', align:'center',
-    size:36, width:86, gap:16, radius:26, labels:true, newTab:true, theme:'dark', wrap:false
+    size:36, width:86, gap:16, radius:26, labels:true, newTab:true, theme:'dark', wrap:false,
+    dots:'end', layout:'tiles', classicSize:16, classicFont:13, classicSpace:4, classicGap:0,
+    classicPlace:'above', classicAlign:'left', underline:true
   };
-  const ranges = {size:[24,64],width:[56,136],gap:[0,120],radius:[0,48]};
-  const choices = {place:['top','middle','bottom'],align:['left','center','right'],theme:['dark','light','auto']};
+  const ranges = {size:[24,64],width:[56,136],gap:[0,120],radius:[0,48],
+    classicSize:[12,24],classicFont:[11,17],classicSpace:[0,24],classicGap:[0,120]};
+  const choices = {dots:['native','start','end'],layout:['tiles','classic'],classicPlace:['above','top','middle','bottom'],
+    classicAlign:['left','center','right'],place:['top','middle','bottom'],align:['left','center','right'],theme:['dark','light','auto']};
   function normalize(value) {
     const raw = value && typeof value === 'object' ? value : {};
     const s = {...defaults, apps:defaults.apps.slice()};
@@ -63,6 +67,11 @@ const ARKGoogle = (() => {
       if (Number.isFinite(raw[k])) s[k]=Math.max(min, Math.min(max, Math.round(raw[k])));
     }
     return s;
+  }
+  // Oba widoki mają własne położenie, wyrównanie i odstępy. Lista aplikacji jest wspólna.
+  function field(s, name) {
+    if (s.layout!=='classic') return name;
+    return ({place:'classicPlace',align:'classicAlign',gap:'classicGap'})[name] || name;
   }
   function move(ids, from, to) {
     const arr = ids.slice();
@@ -95,5 +104,5 @@ const ARKGoogle = (() => {
     return el;
   }
   const key='arkGoogle2';
-  return {catalog,byId,defaults,normalize,ranges,move,icon,key};
+  return {catalog,byId,defaults,normalize,ranges,field,move,icon,key};
 })();

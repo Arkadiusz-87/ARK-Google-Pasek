@@ -1,6 +1,6 @@
 'use strict';
 (async () => {
-  const {catalog,byId,normalize,ranges,move,icon,key}=ARKGoogle;
+  const {catalog,byId,normalize,ranges,field,move,icon,key}=ARKGoogle;
   const $=id=>document.getElementById(id);
   const el=(tag,cls,text)=>{
     const node=document.createElement(tag);
@@ -26,19 +26,20 @@
       if(n===rev) status('Zapisano lokalnie');
     }).catch(()=>{if(n===rev) status('Błąd zapisu ustawień',true);});
   }
-  function tabs(showApps) {
-    $('layout').hidden=showApps;
-    $('apps').hidden=!showApps;
-    $('layoutTab').setAttribute('aria-pressed',String(!showApps));
-    $('appsTab').setAttribute('aria-pressed',String(showApps));
-  }
-  $('layoutTab').onclick=()=>tabs(false);
-  $('appsTab').onclick=()=>tabs(true);
-  const titles={size:'Rozmiar ikon',width:'Szerokość skrótu',gap:'Odstęp w pionie',radius:'Zaokrąglenie'};
+  const tabs=['layout','apps','more'];
+  for(const name of tabs) $(name+'Tab').onclick=()=>{
+    for(const id of tabs){
+      $(id).hidden=name!==id;
+      $(id+'Tab').setAttribute('aria-pressed',String(id===name));
+    }
+  };
+  $('dots').onchange=()=>{s.dots=$('dots').value;save();};
+  const titles={size:'Rozmiar ikon',width:'Szerokość skrótu',gap:'Odstęp w pionie',radius:'Zaokrąglenie',
+    classicSize:'Rozmiar ikon',classicFont:'Rozmiar tekstu',classicSpace:'Odstęp między linkami',classicGap:'Odstęp w pionie'};
   for (const [k,[min,max]] of Object.entries(ranges)) {
     const row=el('div','row'),label=el('label','',titles[k]),input=el('input'),out=el('output');
     input.type='range';input.min=min;input.max=max;input.id=k;input.step=1;
-    label.htmlFor=k;
+    label.htmlFor=k;row.id=k+'Row';
     out.id=k+'Value';out.setAttribute('for',k);
     input.oninput=()=>{
       s[k]=Number(input.value);
@@ -49,21 +50,39 @@
     row.append(label,input,out);
     $('sliders').append(row);
   }
-  const flags=['labels','newTab','enabled','wrap'];
+  const flags=['labels','underline','newTab','enabled','wrap'];
   function power(){ $('powerLabel').textContent=s.enabled?'Włączony':'Wyłączony'; }
   for(const k of flags) $(k).onchange=()=>{
     s[k]=$(k).checked;
     power();
     save();
   };
-  $('place').onchange=()=>{s.place=$('place').value;save();};
+  $('place').onchange=()=>{s[field(s,'place')]=$('place').value;save();};
   function highlight(k){
-    for(const b of $(k).querySelectorAll('button')) b.setAttribute('aria-pressed',String(s[k]===b.dataset.value));
+    for(const b of $(k).querySelectorAll('button')) b.setAttribute('aria-pressed',String(s[field(s,k)]===b.dataset.value));
   }
   for (const k of ['align','theme']) {
     for(const b of $(k).querySelectorAll('button')) b.onclick=()=>{
-      s[k]=b.dataset.value;highlight(k);save();
+      s[field(s,k)]=b.dataset.value;highlight(k);save();
     };
+  }
+  for(const button of $('design').querySelectorAll('button')) button.onclick=()=>{
+    s.layout=button.dataset.value;
+    showLayout();
+    save();
+  };
+  function showLayout() {
+    const classic=s.layout==='classic';
+    for (const button of $('design').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed',String(s.layout===button.dataset.value));
+    }
+    $('above').hidden=!classic;
+    $('above').disabled=!classic;
+    $('place').value=s[field(s,'place')];
+    $('labelRow').hidden=classic;
+    $('underlineRow').hidden=!classic;
+    for (const k of Object.keys(ranges)) $(k+'Row').hidden=k.startsWith('classic')!==classic;
+    highlight('align');
   }
   function action(symbol,name,type,fn,disabled=false) {
     const b=el('button',type,symbol);
@@ -151,12 +170,13 @@
   $('find').oninput=()=>{$('list').scrollTop=0;list();};
   function refresh() {
     for(const k of flags) $(k).checked=s[k];
-    $('place').value=s.place;
+    showLayout();
+    $('dots').value=s.dots;
     for(const k of Object.keys(ranges)) {
       $(k).value=s[k];$(k+'Value').value=s[k]+' px';
       $(k).setAttribute('aria-valuetext',s[k]+' px');
     }
-    highlight('align');highlight('theme');power();list();
+    highlight('theme');power();list();
   }
   $('reset').onclick=()=>$('question').showModal();
   $('cancel').onclick=()=>$('question').close();

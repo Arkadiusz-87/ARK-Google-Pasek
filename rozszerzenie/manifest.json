@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "ARK • Pasek aplikacji Google",
-  "description": "Wybierz aplikacje, ustaw ich kolejność i dopasuj pasek do strony głównej Google.",
-  "version": "2.0.0",
+  "description": "Skróty na stronie głównej Google. Wybierz kafelki lub pasek w stylu 2011 roku z ikonami po lewej stronie nazw.",
+  "version": "2.2.0",
   "minimum_chrome_version": "105",
   "permissions": ["storage"],
   "icons": {
@@ -19,11 +19,12 @@
         "https://www.google.com/", "https://www.google.com/?*", "https://www.google.com/webhp*",
         "https://www.google.pl/", "https://www.google.pl/?*", "https://www.google.pl/webhp*"
       ],
-      "js": ["wspolne.js", "pasek.js"],
+      "css": ["kropki.css"],
+      "js": ["wspolne.js", "kropki.js", "pasek.js"],
       "run_at": "document_idle"
     }
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; img-src 'self' https://ssl.gstatic.com; object-src 'none'; base-uri 'none'"
+    "extension_pages": "default-src 'self'; img-src 'self' https://ssl.gstatic.com; connect-src https://api.github.com; object-src 'none'; base-uri 'none'"
   }
 }

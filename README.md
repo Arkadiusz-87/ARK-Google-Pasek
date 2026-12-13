@@ -1,73 +1,50 @@
 # ARK • Pasek aplikacji Google
 
-![Wersja 2.0.0](https://img.shields.io/badge/wersja-2.0.0-22695d)
+![Wersja 2.2.0](https://img.shields.io/badge/wersja-2.2.0-22695d)
 ![Chrome i Brave](https://img.shields.io/badge/Chrome%20%2B%20Brave-Manifest%20V3-355379)
 ![Polski interfejs](https://img.shields.io/badge/interfejs-PL-805ad5)
 
-Otwieraj Gmaila, Dysk, Gemini i NotebookLM prosto ze strony głównej Google. Wybierz ulubione aplikacje z katalogu **40 usług**, ustaw kolejność skrótów i zdecyduj, gdzie ma się pojawić pasek.
+Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK przywraca pasek skrótów na stronie głównej Google, w klasycznym stylu z 2011 roku albo w formie kafelków. Masz Gmaila, Dysk, Gemini i inne usługi pod ręką, a to, co ma się wyświetlać, ustawiasz samodzielnie.
 
-**[Pobierz rozszerzenie 2.0.0 w pliku ZIP](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-2.0.0.zip)** · [Przeglądaj kod](rozszerzenie/) · [Zgłoś problem](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues)
+**[Pobierz ZIP 2.2.0](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-2.2.0.zip)** · [Kod rozszerzenia](rozszerzenie/) · [Pełna instrukcja](rozszerzenie/INSTRUKCJA.txt) · [Zgłoś problem](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues)
+
+![Porównanie: oryginalny pasek Google z 2011 i wersja ARK z 2026 wraz z menu ustawień](docs/pasek-google-2011-2026.png)
+
+## Co jest w 2.2.0?
+
+- **Dwa style:** kafelki lub **Klasyczny 2011** z ikonami obok nazw. Tryb klasyczny może być na samej górze strony.
+- **Własna lista aplikacji:** dodawaj i usuwaj skróty, zmieniaj ich kolejność, wygląd i położenie paska. Ustawienia są w polskim panelu pod ikoną rozszerzenia.
+- **Oryginalne dziewięć kropek Google:** przycisk może być przed skrótami, za nimi albo w oryginalnym nagłówku. Otwiera menu Google dla bieżącego konta.
+- **Sprawdzanie aktualizacji na żądanie:** zakładka **Menu i GitHub** pozwala sprawdzić, czy w repozytorium jest nowszy ZIP. Instalacja nie odbywa się automatycznie.
 
 ## Instalacja w Chrome i Brave
 
-1. Pobierz ZIP z linku powyżej. Rozpakuj go do osobnego folderu, który zostawisz na dysku.
-2. Jeśli masz wcześniejszą wersję paska ARK, wyłącz jej skrypt w Tampermonkey i styl w Stylusie. Rozszerzenie działa samodzielnie.
-3. W pasku adresu przeglądarki wpisz `brave://extensions/` lub `chrome://extensions/`.
-4. Włącz **Tryb programisty**, kliknij **Załaduj rozpakowane** i wskaż folder zawierający `manifest.json`.
-5. Otwórz menu rozszerzeń pod ikoną puzzla i przypnij **ARK • Pasek aplikacji Google**.
-6. Odśwież [google.com](https://www.google.com/) lub [google.pl](https://www.google.pl/). Kliknij ikonę ARK na pasku przeglądarki, żeby otworzyć ustawienia.
+1. Pobierz ZIP i rozpakuj do osobnego folderu, który zostawisz na dysku.
+2. Jeśli masz dawną wersję w Tampermonkey lub Stylusie, wyłącz jej skrypt lub styl, żeby nie wyświetlały się dwa paski.
+3. Otwórz `brave://extensions/` albo `chrome://extensions/`.
+4. Włącz **Tryb programisty** i kliknij **Załaduj rozpakowane**. Wskaż folder zawierający `manifest.json`.
+5. Przypnij ikonę ARK w menu rozszerzeń i odśwież [google.com](https://www.google.com/) albo [google.pl](https://www.google.pl/).
+6. Aby uzyskać wygląd ze zrzutu, otwórz panel ARK → **Wygląd i układ** → **Klasyczny 2011**.
 
-Do instalacji użyj paczki **ARK-Google-Pasek-2.0.0.zip**. Zawiera pełny kod źródłowy, ikony PNG wymagane przez przeglądarkę oraz instrukcję. W katalogu [rozszerzenie](rozszerzenie/) możesz przejrzeć kod i projekt ikony SVG. Same pliki z tego katalogu wymagają uzupełnienia folderu `icons` o cztery pliki PNG z paczki. Jeśli pobierasz całe repozytorium przez **Code → Download ZIP**, rozpakuj również znajdujący się w środku plik `ARK-Google-Pasek-2.0.0.zip`.
+## Aktualizacja wcześniejszej wersji
+
+Rozpakuj nowy ZIP do tego samego folderu i zastąp pliki. Na stronie rozszerzeń kliknij **Przeładuj**, a potem odśwież Google. Nie odinstalowuj starej wersji, jeśli chcesz zachować ustawienia.
+
+Mechanizm sprawdzania wersji szuka paczek `ARK-Google-Pasek-X.Y.Z.zip` w katalogu głównym gałęzi `main`.
+
+## Działanie i prywatność
+
+Rozszerzenie działa na stronie głównej Google, nie na stronie wyników ani wewnętrznej stronie nowej karty przeglądarki. Ustawienia zapisują się w bieżącym profilu. Ikony usług są pobierane z `ssl.gstatic.com`. Po kliknięciu **Sprawdź na GitHubie** rozszerzenie odpytuje publiczne API GitHuba, bez logowania.
+
+Projekt jest niezależny od Google. Nazwy i ikony usług należą do ich właścicieli.
 
 <details>
-<summary>Suma kontrolna SHA-256 paczki 2.0.0</summary>
+<summary>Suma SHA-256 paczki 2.2.0</summary>
 
-`cf5fab74226235dc81fed60e575736986e3af2a25f2119681705da369b0872e8`
+`b9ee9173dfb4f8e164e5882027738d3faecf5dfe70f2ffa581979217f15c24df`
 
 </details>
 
-## Wybór aplikacji
-
-Na początek nad stopką zobaczysz 10 skrótów w tej kolejności — Gmail, Dysk, Gemini, NotebookLM, YouTube, Kalendarz, Mapy, Dokumenty, Tłumacz i Keep.
-
-W zakładce **Aplikacje** wyszukaj usługę i kliknij **+**, żeby dodać ją na końcu paska. Przycisk **−** usuwa skrót. Wyczyść pole wyszukiwania, a następnie przeciągnij skrót lub użyj strzałek. Pierwsza pozycja na liście odpowiada pierwszej ikonie od lewej.
-
-Lista skrótów działa niezależnie od menu dziewięciu kropek Google. Zmiany zapisują się automatycznie w bieżącym profilu przeglądarki.
-
-## Wygląd i układ
-
-| Ustawienie | Dostępne opcje |
-| --- | --- |
-| Położenie | Pod górnym menu, pod wyszukiwarką lub nad stopką |
-| Wyrównanie | Do lewej, na środku lub do prawej |
-| Rozmiar ikon | 24–64 px |
-| Szerokość skrótu | 56–136 px, z miejscem na wybraną ikonę |
-| Odstęp w pionie | 0–120 px |
-| Zaokrąglenie | 0–48 px |
-| Motyw | Ciemny, jasny lub zgodny z ustawieniami systemu |
-| Podpisy pod ikonami | Widoczne lub ukryte |
-| Gdy zabraknie miejsca | Przewijanie w poziomie lub kilka rzędów |
-| Otwieranie skrótów | Bieżąca lub nowa karta |
-
-Przełącznik na górze panelu pozwala ukryć pasek bez utraty ustawień. **Przywróć domyślne** po potwierdzeniu przywraca początkową listę aplikacji i wygląd.
-
-## Zakres działania i prywatność
-
-- Rozszerzenie jest przeznaczone dla komputerowych wersji Chrome i Brave. Działa na stronie głównej Google w domenach `www.google.com` i `www.google.pl`. Pomija wyniki wyszukiwania i wewnętrzną stronę nowej karty przeglądarki.
-- Uprawnienie `storage` służy do zapisywania ustawień lokalnie. Rozszerzenie nie odczytuje historii, zakładek ani treści poczty. Nie zawiera analityki.
-- Ikony aplikacji pobierane są z `ssl.gstatic.com`. Jeśli nie uda się pobrać grafiki, pojawią się inicjały usług. Kod rozszerzenia znajduje się w paczce.
-- Projekt jest niezależny od Google. Nazwy i ikony usług należą do ich właścicieli.
-
-## Aktualizacja i pomoc
-
-Przy aktualizacji zastąp pliki w dotychczasowym folderze, kliknij przycisk ponownego wczytania rozszerzenia i odśwież Google. Odinstalowanie rozszerzenia może usunąć ustawienia.
-
-**Pasek się nie pojawia?** Sprawdź, czy jest włączony, czy wybrano przynajmniej jedną aplikację i czy otwarta jest strona główna Google. Jeśli widzisz dwa paski, wyłącz poprzedni skrypt ARK w Tampermonkey.
-
-Wersję 2.0.0 sprawdzono w testach symulujących stronę Google i zapis ustawień. Pełny test po instalacji w przeglądarce pozostaje do wykonania. Zmiany układu strony lub ikon po stronie Google mogą wymagać aktualizacji.
-
-W [zgłoszeniu problemu](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues) podaj wersję przeglądarki, wersję rozszerzenia i kroki prowadzące do błędu. Przed załączeniem zrzutu ekranu zasłoń dane konta.
-
 ## O projekcie
 
-Pomysł i kierunek projektu — [Arkadiusz-87](https://github.com/Arkadiusz-87). Kod i dokumentacja powstały z pomocą ChatGPT.
+Pomysł i kierunek projektu: [Arkadiusz-87](https://github.com/Arkadiusz-87). Kod i dokumentacja powstały z pomocą ChatGPT.

@@ -6,6 +6,7 @@
   <title>ARK • Pasek Google</title>
   <link rel="stylesheet" href="panel.css">
   <script defer src="wspolne.js"></script>
+  <script defer src="aktualizacje.js"></script>
   <script defer src="panel.js"></script>
 </head>
 <body>
@@ -17,11 +18,19 @@
   <nav aria-label="Ustawienia">
     <button id="layoutTab" aria-pressed="true" aria-controls="layout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h4m4 0h6M3 15h7m4 0h3"/><circle cx="9" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>Wygląd i układ</button>
     <button id="appsTab" aria-pressed="false" aria-controls="apps"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>Aplikacje <span id="count"></span></button>
+    <button id="moreTab" aria-pressed="false" aria-controls="more">Menu i GitHub</button>
   </nav>
   <main>
     <section id="layout" aria-label="Wygląd i układ">
+      <div class="row"><span id="layoutTitle">Styl paska</span>
+        <div class="segments" role="group" aria-labelledby="layoutTitle" id="design">
+          <button data-value="tiles">Kafelki</button>
+          <button data-value="classic">Klasyczny 2011</button>
+        </div>
+      </div>
       <div class="row"><label for="place">Położenie</label>
         <select id="place">
+          <option id="above" value="above" hidden>Na samej górze</option>
           <option value="top">Pod górnym menu</option>
           <option value="middle">Pod wyszukiwarką</option>
           <option value="bottom">Nad stopką</option>
@@ -40,7 +49,8 @@
           <button data-value="dark">Ciemny</button><button data-value="light">Jasny</button><button data-value="auto" title="Według systemu">Auto</button>
         </div>
       </div>
-      <label class="row">Podpisy pod ikonami<input type="checkbox" role="switch" id="labels"></label>
+      <label class="row" id="labelRow">Podpisy pod ikonami<input type="checkbox" role="switch" id="labels"></label>
+      <label class="row" id="underlineRow" hidden>Podkreślaj nazwy aplikacji<input type="checkbox" role="switch" id="underline"></label>
       <label class="row">Zawijaj do kolejnych rzędów<input type="checkbox" role="switch" id="wrap"></label>
       <label class="row">Otwieraj w nowej karcie<input type="checkbox" role="switch" id="newTab"></label>
     </section>
@@ -51,6 +61,32 @@
       </div>
       <p class="hint" id="hint">Przeciągnij skrót lub użyj strzałek, żeby zmienić kolejność.</p>
       <div id="list"></div>
+    </section>
+    <section id="more" hidden aria-label="Menu Google i aktualizacje">
+      <h2><span class="dot-grid" aria-hidden="true"></span>Menu aplikacji Google</h2>
+      <div class="row"><label for="dots">Dziewięć kropek</label>
+        <select id="dots">
+          <option value="native">W nagłówku Google</option>
+          <option value="start">Na początku paska</option>
+          <option value="end">Na końcu paska</option>
+        </select>
+      </div>
+      <p>Oryginalny przycisk otwiera Twoje menu Google. Gdy ukryjesz pasek, kropki wrócą na swoje miejsce.</p>
+      <hr>
+      <h2>Aktualizacje <span id="version"></span></h2>
+      <div id="actions"><button id="check">Sprawdź na GitHubie</button>
+        <a id="repo" href="https://github.com/Arkadiusz-87/ARK-Google-Pasek" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a></div>
+      <p id="result" role="status">Sprawdzanie odbywa się tylko na żądanie. Pobieranie wymaga potwierdzenia.</p>
+      <button id="download" hidden>Pobierz ZIP</button>
+      <details id="how">
+        <summary>Jak zainstalować aktualizację?</summary>
+        <ol>
+          <li>Rozpakuj ZIP do obecnego folderu ARK i zastąp pliki. Zachowaj lokalizację manifest.json.</li>
+          <li>Po podmianie plików kliknij poniższy przycisk. Panel zamknie się.</li>
+          <li>Odśwież stronę Google.</li>
+        </ol>
+        <button id="reload">Przeładuj rozszerzenie</button>
+      </details>
     </section>
   </main>
   <footer>

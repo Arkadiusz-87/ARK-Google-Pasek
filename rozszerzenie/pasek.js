@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const {normalize,key,byId,icon} = ARKGoogle;
+  const {normalize,key,byId,icon,field} = ARKGoogle;
   const isHome = () => ['/', '/webhp'].includes(location.pathname) &&
     !new URLSearchParams(location.search).has('q') && !document.body.classList.contains('srp');
   if (!isHome()) return;
@@ -29,23 +29,61 @@
     .app-icon {display:grid;place-items:center;width:var(--size);height:var(--size);
       font-size:calc(var(--size) * .45);font-weight:bold;background-repeat:no-repeat}
     .label {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    /* Niski, pełnej szerokości wiersz odnośników w stylu Google z 2011 roku. */
+    nav.classic {padding-inline:0; --link:#a7c9ff;--paper:#1c212b;--rule:#364152;
+      --active:#e3efff;--tint:#29384e;--accent:#729fea;
+      font:500 var(--text-size)/1.35 "Segoe UI",Roboto,Arial,sans-serif}
+    nav.classic.light {--link:#174ea6;--paper:#f8faff;--rule:#d8e2f2;
+      --active:#0b419a;--tint:#e7effe;--accent:#7199df}
+    .classic .tray {width:100%;padding:2px clamp(4px,1vw,16px);gap:2px var(--space);
+      border:none;border-bottom:1px solid var(--rule);border-radius:0;box-shadow:none;
+      background:var(--paper);justify-content:flex-start;align-items:center;
+      scroll-padding-inline:12px;scrollbar-color:var(--accent) transparent}
+    .classic .tray.bottom {border-top:1px solid var(--rule);border-bottom:0}
+    /* Marginesy automatyczne nie chowają początku listy przy przewijaniu. */
+    .classic .tray:not(.wrap):is(.center,.right) > :first-child {margin-inline-start:auto}
+    .classic .tray:not(.wrap).center > :last-child {margin-inline-end:auto}
+    .classic .tray.wrap.center {justify-content:center}
+    .classic .tray.wrap.right {justify-content:flex-end}
+    .classic a {width:auto;max-width:100%;flex-direction:row;gap:6px;min-height:30px;
+      padding:5px 8px; border-radius:6px;color:var(--link);font:inherit}
+    .classic .app-icon {flex:none;transform:scale(1.25);line-height:1}
+    .classic .label {min-width:0;text-underline-offset:3px;text-decoration-thickness:1px}
+    .classic.underlined .label {text-decoration-line:underline;text-decoration-color:var(--accent)}
+    .classic a:is(:hover,:focus-visible) {background:var(--tint);color:var(--active);transform:none}
+    .classic a:is(:hover,:focus-visible) .label {text-decoration:underline}
+    .dots {flex:none;align-self:center;position:sticky;z-index:2;width:44px;height:44px;
+      background:var(--base);border-radius:8px;pointer-events:none}
+    .dots[hidden]{display:none}
+    .classic .dots {width:34px;height:30px;background:var(--paper);border-radius:0}
+    .tray:not(.wrap) .dots.start{left:0}
+    .tray:not(.wrap) .dots.end{right:0}
+    .tray.wrap .dots.start{top:0}
+    .tray.wrap .dots.end{bottom:0}
+    @media(pointer:coarse){.classic a{min-height:44px}}
     @media(prefers-reduced-motion:reduce) {a{transition:none} a:is(:hover,:focus-visible){transform:none}}
   `);
   shadow.adoptedStyleSheets=[css];
   const scheme=matchMedia('(prefers-color-scheme: dark)');
-  let state, tray, nav, token=0;
+  let state, tray, nav, dotSlot, token=0;
+  function refreshDots(){
+    ARKDots.attach(host.isConnected && dotSlot ? dotSlot : null,
+      state.layout==='classic',nav.classList.contains('light'));
+  }
   function color() {
     if (!nav) return;
     nav.classList.toggle('light',state.theme==='light'||(state.theme==='auto'&&!scheme.matches));
   }
-  scheme.addEventListener('change',color);
+  scheme.addEventListener('change',()=>{if(state){color();refreshDots();}});
 
   function position() {
-    if (!state?.enabled || !state.apps.length || !isHome()) {host.remove();return;}
+    if (!state?.enabled || !state.apps.length || !isHome()) {ARKDots.attach(null);host.remove();return;}
     const footer=document.querySelector('[role="contentinfo"],footer');
     const form=document.querySelector('form[role="search"],form[action="/search"]');
     let anchor=footer, after=false;
-    if (state.place!=='bottom') {
+    const place=state[field(state,'place')];
+    const gap=state[field(state,'gap')]+'px';
+    if (place!=='bottom') {
       // Znajdź zewnętrzny blok wyszukiwarki, by nie wsunąć paska do pola tekstowego.
       let block=form;
       while (block && block.parentElement && block.parentElement!==document.body) {
@@ -53,24 +91,34 @@
         if ((footer && parent.contains(footer)) || getComputedStyle(parent).flexDirection==='column') break;
         block=parent;
       }
-      if (state.place==='middle' && block && block.parentElement!==document.body) {
+      if (place==='middle' && block && block.parentElement!==document.body) {
         anchor=block; after=true;
       }
-      if (state.place==='top') {
+      if (place==='top' || place==='above') {
         const header=document.querySelector('[role="navigation"],header');
-        if (header && !header.contains(form)) {anchor=header;after=true;}
+        if (header && !header.contains(form)) {
+          anchor=header;after=place==='top';
+          // Przy zagnieżdżonym nagłówku wstaw pasek obok całego wiersza.
+          while (anchor.parentElement && anchor.parentElement!==document.body &&
+                 !anchor.parentElement.contains(form) && !anchor.parentElement.contains(footer) &&
+                 getComputedStyle(anchor.parentElement).flexDirection!=='column') {
+            anchor=anchor.parentElement;
+          }
+        }
         else if (block && block.parentElement!==document.body) anchor=block;
       }
     }
     if (!anchor || anchor===host || host.contains(anchor)) return;
-    nav.style.paddingBlock=after ? state.gap+'px 10px' : '10px '+state.gap+'px';
+    const edge=state.layout==='classic'?'0px':'10px';
+    nav.style.paddingBlock=place==='above' ? gap+' 0px' : after ? gap+' '+edge : edge+' '+gap;
     if (after && anchor.nextElementSibling!==host) anchor.after(host);
     if (!after && anchor.previousElementSibling!==host) anchor.before(host);
+    refreshDots();
   }
   function apply(value) {
     const next=normalize(value);
     const rebuild=!state || next.apps.join()!==state.apps.join() ||
-      state.labels!==next.labels || state.newTab!==next.newTab;
+      state.dots!==next.dots || state.layout!==next.layout || state.labels!==next.labels || state.newTab!==next.newTab;
     state=next;
     if (rebuild) {
       const prior=tray?.scrollLeft || 0;
@@ -78,6 +126,14 @@
       nav.setAttribute('aria-label','Ulubione aplikacje Google');
       tray=document.createElement('div');
       tray.className='tray';
+      dotSlot=null;
+      if(state.dots!=='native'){
+        dotSlot=document.createElement('span');
+        dotSlot.className='dots '+state.dots;
+        dotSlot.setAttribute('aria-hidden','true');
+        dotSlot.hidden=true;
+        if(state.dots==='start')tray.append(dotSlot);
+      }
       for (const id of state.apps) {
         const app=byId.get(id);
         const a=document.createElement('a');
@@ -86,7 +142,7 @@
         a.setAttribute('aria-label',app.name);
         if (state.newTab) {a.target='_blank';a.rel='noopener noreferrer';}
         a.append(icon(app));
-        if (state.labels) {
+        if (state.layout==='classic' || state.labels) {
           const label=document.createElement('span');
           label.className='label';
           label.textContent=app.name;
@@ -94,14 +150,23 @@
         }
         tray.append(a);
       }
+      if(state.dots==='end')tray.append(dotSlot);
       nav.append(tray);
       shadow.replaceChildren(nav);
       tray.scrollLeft=prior;
     }
     color();
+    const classic=state.layout==='classic';
+    const align=state[field(state,'align')];
+    nav.classList.toggle('classic',classic);
+    nav.classList.toggle('underlined',classic && state.underline);
     tray.classList.toggle('wrap',state.wrap);
-    nav.style.justifyContent=({left:'flex-start',center:'center',right:'flex-end'})[state.align];
-    nav.style.setProperty('--size',state.size+'px');
+    tray.classList.toggle('bottom',state[field(state,'place')]==='bottom');
+    for (const side of ['left','center','right']) tray.classList.toggle(side,align===side);
+    nav.style.justifyContent=({left:'flex-start',center:'center',right:'flex-end'})[align];
+    nav.style.setProperty('--size',(classic?state.classicSize:state.size)+'px');
+    nav.style.setProperty('--text-size',state.classicFont+'px');
+    nav.style.setProperty('--space',state.classicSpace+'px');
     nav.style.setProperty('--width',Math.max(state.size+10,state.width)+'px');
     nav.style.setProperty('--radius',state.radius+'px');
     position();

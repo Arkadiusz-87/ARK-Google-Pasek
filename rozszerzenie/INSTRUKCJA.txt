@@ -1,0 +1,67 @@
+﻿ARK • Pasek aplikacji Google 2.2.0
+Rozszerzenie dla komputerowych wersji Brave i Chrome
+
+Nowości w wersji 2.2.0
+
+Kliknij ikonę ARK i otwórz zakładkę „Menu i GitHub”.
+
+1. Dziewięć kropek
+
+• Domyślnie oryginalny przycisk aplikacji Google pojawia się za ostatnim skrótem. Możesz go przenieść przed pierwszy skrót lub przywrócić w nagłówku Google.
+• Kliknięcie otwiera menu Google dla bieżącego konta. Rozszerzenie dopasowuje położenie menu do wolnego miejsca nad lub pod paskiem. Nie pobiera zawartości menu.
+• Jeśli wyłączysz pasek lub usuniesz wszystkie skróty, przycisk wróci do Google. Gdy układ strony ulegnie zmianie i menu nie będzie działało prawidłowo, wybierz „W nagłówku Google” i odśwież stronę.
+
+2. Aktualizacje z GitHuba
+
+• Wybierz „Sprawdź na GitHubie”. Dopiero wtedy rozszerzenie wysyła zapytanie do publicznego API GitHuba. Nie wymaga logowania ani tokena.
+• Wtyczka porównuje swoją wersję z numerami paczek ARK-Google-Pasek-X.Y.Z.zip z katalogu głównego gałęzi main w repozytorium https://github.com/Arkadiusz-87/ARK-Google-Pasek. Samo opublikowanie plików źródłowych lub wpisu w Releases nie wystarczy.
+• Gdy dostępna jest nowsza paczka, wybierz „Pobierz ZIP”. Nie zamykaj panelu do chwili przekazania pliku do pobrania. Rozszerzenie sprawdza długość pliku i jego identyfikator Git. Ta kontrola służy wykrywaniu uszkodzeń, nie zastępuje podpisu autora.
+• Rozpakuj ZIP do dotychczasowego folderu rozszerzenia, zastępując pliki. Sprawdź, czy manifest.json nadal znajduje się w tym samym katalogu. Nie twórz dodatkowego podfolderu.
+• Wróć do panelu ARK → Menu i GitHub → Jak zainstalować aktualizację? → Przeładuj rozszerzenie. Panel zostanie zamknięty. Na koniec odśwież stronę Google.
+• Jeśli przycisk nie działa lub panel jest niedostępny, użyj ikony odświeżania na karcie ARK w brave://extensions/ bądź chrome://extensions/.
+• Sprawdzanie odbywa się na żądanie. Wtyczka nie zastępuje plików na dysku i nie uruchamia pobranego kodu. W przypadku limitu zapytań lub problemu z siecią możesz skorzystać z odnośnika „Repozytorium”.
+
+Tryb klasyczny z wersji 2.1.0
+
+• Kliknij ikonę ARK → Wygląd i układ → Styl paska → Klasyczny 2011.
+• U góry strony zobaczysz wąski rząd niebieskich odnośników. Z lewej strony każdej nazwy znajduje się ikona aplikacji. Domyślne rozmiary to 13 px dla tekstu i 16 px dla ikon.
+• W trybie klasycznym możesz zmienić rozmiar tekstu (11–17 px), rozmiar ikon (12–24 px), odstępy między linkami oraz odstęp w pionie. Przełącznik „Podkreślaj nazwy aplikacji” pozwala zostawić podkreślenie tylko po najechaniu lub uzyskaniu fokusu.
+• Położenie i wyrównanie są zapisywane osobno dla obu stylów. Styl klasyczny ma dodatkową pozycję „Na samej górze”. Lista aplikacji, motyw, zawijanie i otwieranie w nowej karcie są wspólne.
+• Aby wrócić do poprzedniego widoku, wybierz „Kafelki”. Nie musisz resetować ustawień.
+
+Pierwsza aktualizacja z wersji 2.0.0 lub 2.1.0
+
+1. Rozpakuj nowy ZIP do tego samego folderu co poprzednia wersja i zastąp pliki. Plik manifest.json ma pozostać w tym samym miejscu.
+2. Wejdź na brave://extensions/ lub chrome://extensions/ i kliknij ikonę ponownego wczytania na karcie ARK. Nie odinstalowuj rozszerzenia.
+3. Odśwież stronę główną Google. Kafelki pozostają domyślne. Włącz „Klasyczny 2011” w panelu ARK.
+
+Pierwsza instalacja
+
+1. Rozpakuj cały ZIP do osobnego folderu, który zostanie na dysku.
+2. Jeśli używasz poprzedniej wersji, wyłącz w Tampermonkey skrypt „ARK – Google • Twoje ulubione”. W Stylusie możesz wyłączyć styl „ARK – Google • Pasek ulubionych”. Pozostałe skrypty i style mogą zostać włączone.
+3. W pasku adresu wpisz brave://extensions albo chrome://extensions.
+4. Włącz tryb programisty. Kliknij „Załaduj rozpakowane” i wskaż folder zawierający manifest.json. Nie wskazuj pojedynczego pliku.
+5. Otwórz menu rozszerzeń (ikona puzzla) i przypnij „ARK • Pasek aplikacji Google”.
+6. Odśwież https://www.google.com/ lub https://www.google.pl/ i kliknij ikonę ARK obok paska adresu.
+
+Obsługa
+
+• W zakładce „Wygląd i układ” wybierz położenie, wyrównanie i motyw. „Auto” korzysta z motywu systemowego.
+• W stylu „Kafelki” suwaki sterują rozmiarem ikon, szerokością pojedynczego skrótu, odstępem od wybranego elementu strony i zaokrągleniem. Pasek poszerza się wraz z liczbą aplikacji. Jeśli ikona jest za duża, skrót poszerzy się tak, aby ją pomieścić.
+• Na wąskim ekranie pasek można przewijać w poziomie. Aby podzielić go na kilka rzędów, włącz „Zawijaj do kolejnych rzędów”.
+• W „Aplikacjach” wpisz nazwę i wybierz + lub −. Wyczyść wyszukiwanie, aby przeciągać skróty lub zmieniać ich kolejność strzałkami. Pierwsza pozycja na liście jest pierwszą ikoną od lewej.
+• Ustawienia zapisują się automatycznie w bieżącym profilu przeglądarki. Rozszerzenie ma własną listę skrótów. Zmiany w menu dziewięciu kropek nie wpłyną na pasek.
+• Przycisk „Przywróć domyślne” po potwierdzeniu przywraca 10 aplikacji i początkowy wygląd.
+
+Gdy pasek się nie pojawia
+
+• Sprawdź, czy przełącznik w panelu jest włączony i na liście jest choć jedna aplikacja.
+• Wejdź na stronę główną Google. Pasek nie jest wyświetlany na stronie wyników ani na wewnętrznej stronie nowej karty przeglądarki.
+• Po instalacji lub przeładowaniu rozszerzenia odśwież otwartą stronę Google. Jeśli widzisz dwa paski, sprawdź, czy stary skrypt Tampermonkey jest wyłączony.
+• Ikony aplikacji pochodzą z arkusza Google na ssl.gstatic.com. Gdy nie da się go wczytać, widoczne będą inicjały. Zmiana układu strony lub pliku ikon przez Google może wymagać aktualizacji rozszerzenia.
+
+Aktualizacja i prywatność
+
+Przy kolejnej wersji zachowaj tę samą lokalizację folderu. Podmień zawartość, użyj przycisku ponownego wczytania na karcie rozszerzenia i odśwież Google. Odinstalowanie rozszerzenia może usunąć ustawienia.
+
+Rozszerzenie korzysta z lokalnej pamięci ustawień przeglądarki. Nie wymaga dostępu do historii, zakładek ani treści poczty. Nie zawiera reklam ani analityki. Nie wczytuje skryptów z sieci. Przy otwieraniu aplikacji obowiązują zwykłe ustawienia konta Google.
