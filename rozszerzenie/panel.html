@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ARK • Pasek Google</title>
   <link rel="stylesheet" href="panel.css">
+  <script defer src="jezyki.js"></script>
   <script defer src="wspolne.js"></script>
   <script defer src="aktualizacje.js"></script>
   <script defer src="panel.js"></script>
@@ -16,54 +17,34 @@
     <label class="power"><span id="powerLabel">Włączony</span><input id="enabled" type="checkbox" role="switch" aria-label="Pokaż pasek" checked></label>
   </header>
   <nav aria-label="Ustawienia">
-    <button id="layoutTab" aria-pressed="true" aria-controls="layout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h4m4 0h6M3 15h7m4 0h3"/><circle cx="9" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>Wygląd i układ</button>
+    <button id="layoutTab" aria-pressed="true" aria-controls="layout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h4m4 0h6M3 15h7m4 0h3"/><circle cx="9" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>Wygląd i menu</button>
     <button id="appsTab" aria-pressed="false" aria-controls="apps"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg>Aplikacje <span id="count"></span></button>
-    <button id="moreTab" aria-pressed="false" aria-controls="more">Menu i GitHub</button>
+    <button id="moreTab" aria-pressed="false" aria-controls="more">Aktualizacje</button>
   </nav>
   <main>
-    <section id="layout" aria-label="Wygląd i układ">
+    <section id="layout" aria-label="Wygląd i menu">
+      <div class="row"><label for="language">Język</label>
+        <select id="language">
+          <option value="pl" data-language-name>Polski</option>
+          <option value="en" data-language-name>English</option>
+          <option value="de" data-language-name>Deutsch</option>
+          <option value="fr" data-language-name>Français</option>
+        </select>
+      </div>
       <div class="row"><span id="layoutTitle">Styl paska</span>
         <div class="segments" role="group" aria-labelledby="layoutTitle" id="design">
           <button data-value="tiles">Kafelki</button>
           <button data-value="classic">Klasyczny 2011</button>
         </div>
       </div>
-      <div class="row"><label for="place">Położenie</label>
-        <select id="place">
-          <option id="above" value="above" hidden>Na samej górze</option>
-          <option value="top">Pod górnym menu</option>
-          <option value="middle">Pod wyszukiwarką</option>
-          <option value="bottom">Nad stopką</option>
-        </select>
-      </div>
-      <div class="row"><span id="alignTitle">Wyrównanie</span>
+      <p class="hint layout-note" id="layoutNote"></p>
+      <div class="row" id="alignRow"><span id="alignTitle">Wyrównanie</span>
         <div class="segments" role="group" aria-labelledby="alignTitle" id="align">
           <button data-value="left">Lewa</button><button data-value="center">Środek</button><button data-value="right">Prawa</button>
         </div>
       </div>
       <hr>
-      <div id="sliders"></div>
-      <hr>
-      <div class="row"><span id="themeTitle">Motyw</span>
-        <div class="segments" role="group" aria-labelledby="themeTitle" id="theme">
-          <button data-value="dark">Ciemny</button><button data-value="light">Jasny</button><button data-value="auto" title="Według systemu">Auto</button>
-        </div>
-      </div>
-      <label class="row" id="labelRow">Podpisy pod ikonami<input type="checkbox" role="switch" id="labels"></label>
-      <label class="row" id="underlineRow" hidden>Podkreślaj nazwy aplikacji<input type="checkbox" role="switch" id="underline"></label>
-      <label class="row">Zawijaj do kolejnych rzędów<input type="checkbox" role="switch" id="wrap"></label>
-      <label class="row">Otwieraj w nowej karcie<input type="checkbox" role="switch" id="newTab"></label>
-    </section>
-    <section id="apps" hidden aria-label="Zarządzanie aplikacjami">
-      <div class="search">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg>
-        <input id="find" type="search" aria-label="Szukaj aplikacji" placeholder="Szukaj aplikacji" autocomplete="off">
-      </div>
-      <p class="hint" id="hint">Przeciągnij skrót lub użyj strzałek, żeby zmienić kolejność.</p>
-      <div id="list"></div>
-    </section>
-    <section id="more" hidden aria-label="Menu Google i aktualizacje">
-      <h2><span class="dot-grid" aria-hidden="true"></span>Menu aplikacji Google</h2>
+      <h2 class="settings-heading"><span class="dot-grid" aria-hidden="true"></span>Menu aplikacji Google</h2>
       <div class="row"><label for="dots">Pozycja menu</label>
         <select id="dots">
           <option value="native">W nagłówku Google</option>
@@ -78,8 +59,37 @@
           <option value="google">Kolorowe G</option>
         </select>
       </div>
-      <p>W pozycji „Na środku paska” skróty są rozmieszczone po obu stronach przycisku. Obie ikony otwierają oryginalne menu Google. Po ukryciu paska wraca oryginalny przycisk.</p>
-      <hr>
+      <div class="row"><label for="menuMode">Po kliknięciu ikony</label>
+        <select id="menuMode">
+          <option value="native">Oryginalne menu Google</option>
+          <option value="strip">Druga belka ARK</option>
+        </select>
+      </div>
+      <p class="hint menu-note" id="menuHint"></p>
+      <details class="appearance-details">
+        <summary>Dopasuj wygląd i działanie</summary>
+        <div id="sliders"></div>
+        <hr>
+        <div class="row"><span id="themeTitle">Motyw</span>
+          <div class="segments" role="group" aria-labelledby="themeTitle" id="theme">
+            <button data-value="dark">Ciemny</button><button data-value="light">Jasny</button><button data-value="auto" title="Według systemu">Auto</button>
+          </div>
+        </div>
+        <label class="row" id="labelRow">Podpisy pod ikonami<input type="checkbox" role="switch" id="labels"></label>
+        <label class="row" id="underlineRow" hidden>Podkreślaj nazwy aplikacji<input type="checkbox" role="switch" id="underline"></label>
+        <label class="row">Zawijaj do kolejnych rzędów<input type="checkbox" role="switch" id="wrap"></label>
+        <label class="row">Otwieraj w nowej karcie<input type="checkbox" role="switch" id="newTab"></label>
+      </details>
+    </section>
+    <section id="apps" hidden aria-label="Zarządzanie aplikacjami">
+      <div class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg>
+        <input id="find" type="search" aria-label="Szukaj aplikacji" placeholder="Szukaj aplikacji" autocomplete="off">
+      </div>
+      <p class="hint" id="hint">Przeciągnij skrót lub użyj strzałek, żeby zmienić kolejność.</p>
+      <div id="list"></div>
+    </section>
+    <section id="more" hidden aria-label="Aktualizacje">
       <h2>Aktualizacje <span id="version"></span></h2>
       <div id="actions"><button id="check">Sprawdź na GitHubie</button>
         <a id="repo" href="https://github.com/Arkadiusz-87/ARK-Google-Pasek" target="_blank" rel="noopener noreferrer">Repozytorium ↗</a></div>
@@ -102,7 +112,7 @@
   </footer>
   <dialog id="question" aria-labelledby="ask">
     <h2 id="ask">Przywrócić ustawienia domyślne?</h2>
-    <p>Na pasek wróci 10 początkowych aplikacji. Wygląd i położenie też zostaną przywrócone.</p>
+    <p>Na pasek wróci 10 początkowych aplikacji. Wygląd i ustawienia menu też zostaną przywrócone.</p>
     <div><button id="cancel" autofocus>Anuluj</button><button id="yes">Przywróć</button></div>
   </dialog>
 </body>

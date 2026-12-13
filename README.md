@@ -5,50 +5,59 @@
 >
 > **EN:** This personal project was built through **vibe coding with AI (ChatGPT)**. [ARK (Arkadiusz-87)](https://github.com/Arkadiusz-87) defines the concept, look, and behavior of the bar and flags issues; AI helps with analysis and coding. The project hasn’t been tested in every setup. It’s provided as-is, without warranty; use it at your own risk.
 
-![Wersja 2.2.2](https://img.shields.io/badge/wersja-2.2.2-22695d)
+![Wersja 0.0.1](https://img.shields.io/badge/wersja-0.0.1-22695d)
 ![Chrome i Brave](https://img.shields.io/badge/Chrome%20%2B%20Brave-Manifest%20V3-355379)
-![Polski interfejs](https://img.shields.io/badge/interfejs-PL-805ad5)
+![PL EN DE FR](https://img.shields.io/badge/j%C4%99zyki-PL%20%7C%20EN%20%7C%20DE%20%7C%20FR-805ad5)
 
-Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK przywraca pasek skrótów na stronie głównej Google, w klasycznym stylu z 2011 roku albo w formie kafelków. Masz Gmaila, Dysk, Gemini i inne usługi pod ręką, a to, co ma się wyświetlać, ustawiasz samodzielnie.
+Google schował wszystko pod kropkami, to sobie wyciągnąłem z powrotem. ARK dodaje skróty do aplikacji na stronie głównej Google, w klasycznym stylu z 2011 roku albo jako kafelki.
 
-**[Pobierz ZIP 2.2.2](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-2.2.2.zip)** · [Kod rozszerzenia](rozszerzenie/) · [Pełna instrukcja](rozszerzenie/INSTRUKCJA.txt) · [Zgłoś problem](https://github.com/Arkadiusz-87/ARK-Google-Pasek/issues)
+**[Pobierz ZIP 0.0.1](https://raw.githubusercontent.com/Arkadiusz-87/ARK-Google-Pasek/main/ARK-Google-Pasek-0.0.1.zip)** · [Kod rozszerzenia](rozszerzenie/) · [Instrukcja PL / EN / DE / FR](rozszerzenie/INSTRUKCJA.txt)
 
-![Porównanie: oryginalny pasek Google z 2011 i wersja ARK z 2026 wraz z menu ustawień](docs/pasek-google-2011-2026.jpg)
+## Pasek w praktyce
 
-## Co jest w 2.2.2?
+![Klasyczny pasek u góry z rozwiniętą drugą belką aplikacji](docs/klasyczny-menu.png)
 
-- **Kolorowe G w kółku na środku górnego paska.** Skróty rozchodzą się na lewo i prawo. G otwiera oryginalne menu Google. Nadal możesz wybrać dziewięć kropek lub inną pozycję przycisku.
-- **Domyślny układ:** Klasyczny 2011, na samej górze, ciemny motyw. Ikony 24 px, tekst 12 px, odstęp między linkami 10 px, bez podkreślenia i zawijania. Skróty otwierają się w bieżącej karcie.
-- **Kolejność:** Gmail, Dysk, Gemini, NotebookLM, YouTube · **G** · Kalendarz, Mapy, Dokumenty, Tłumacz, Keep.
+- **Klasyczny** jest u góry; **Kafelki** nad stopką.
+- G na środku domyślnie rozwija **drugą belkę ARK** ze skrótami A–Z. Strzałki przewijają listę w pętli. Oryginalne menu nadal jest w nagłówku Google; można też przypisać je do przycisku na pasku.
+- Domyślne ustawienia: ciemny motyw, ikony 24 px, tekst 11 px, odstępy 0 px, nazwy podkreślone, bez zawijania i bez otwierania w nowej karcie. Kolejność: Gmail, Dysk, Gemini, NotebookLM, YouTube, **G**, Kalendarz, Mapy, Dokumenty, Tłumacz i Keep.
+- Interfejs: **polski, English, Deutsch, Français**. Język wybierzesz w **Wygląd i menu → Język**.
+- Działa na stronach głównych `google.pl`, `google.com`, `google.de`, `google.fr` i `google.co.uk`. Nie zmienia wyników wyszukiwania ani wewnętrznej strony nowej karty przeglądarki.
 
-- **Dwa style:** kafelki lub **Klasyczny 2011** z ikonami obok nazw. Tryb klasyczny może być na samej górze strony.
-- **Własna lista aplikacji:** dodawaj i usuwaj skróty, zmieniaj ich kolejność, wygląd i położenie paska. Ustawienia są w polskim panelu pod ikoną rozszerzenia.
-- **Sprawdzanie aktualizacji na żądanie:** zakładka **Menu i GitHub** pozwala sprawdzić, czy w repozytorium jest nowszy ZIP. Instalacja nie odbywa się automatycznie.
+## Zrzuty ekranu
 
-## Instalacja w Chrome i Brave
+**Klasyczny bez drugiego rzędu**
 
-1. Pobierz ZIP i rozpakuj do osobnego folderu, który zostawisz na dysku.
-2. Jeśli masz dawną wersję w Tampermonkey lub Stylusie, wyłącz jej skrypt lub styl, żeby nie wyświetlały się dwa paski.
-3. Otwórz `brave://extensions/` albo `chrome://extensions/`.
-4. Włącz **Tryb programisty** i kliknij **Załaduj rozpakowane**. Wskaż folder zawierający `manifest.json`.
-5. Przypnij ikonę ARK w menu rozszerzeń i odśwież [google.com](https://www.google.com/) albo [google.pl](https://www.google.pl/).
-6. Przy pierwszej instalacji od razu zobaczysz klasyczny pasek z kolorowym G pośrodku.
+![Zwinięty klasyczny pasek Google](docs/klasyczny.png)
 
-## Aktualizacja wcześniejszej wersji
+**Kafelki z rozwiniętą belką**
 
-Rozpakuj nowy ZIP do tego samego folderu i zastąp pliki. Na stronie rozszerzeń kliknij **Przeładuj**, a potem odśwież Google. Nie odinstalowuj starej wersji, jeśli chcesz zachować ustawienia. Jeżeli wolisz nowy układ, kliknij **Przywróć domyślne** w panelu ARK. Przywróci to również domyślną listę aplikacji.
+![Kafelki z drugim rzędem w tej samej kapsule](docs/kafelki-menu.png)
 
-Mechanizm sprawdzania wersji szuka paczek `ARK-Google-Pasek-X.Y.Z.zip` w katalogu głównym gałęzi `main`.
+[Kafelki z podpisami](docs/kafelki-podpisy.png) · [Kafelki bez podpisów](docs/kafelki-bez-podpisow.png)
 
-## Działanie i prywatność
+**Panel ustawień**
 
-Rozszerzenie działa na stronie głównej Google, nie na stronie wyników ani wewnętrznej stronie nowej karty przeglądarki. Ustawienia zapisują się w bieżącym profilu. Ikony usług są pobierane z `ssl.gstatic.com`. Po kliknięciu **Sprawdź na GitHubie** rozszerzenie odpytuje publiczne API GitHuba, bez logowania.
+| Wygląd i menu | Rozmiary, motyw i zachowanie |
+| --- | --- |
+| ![Panel menu aplikacji Google](docs/ustawienia-menu.png) | ![Panel ustawień wyglądu paska](docs/ustawienia-wyglad.png) |
 
-Projekt jest niezależny od Google. Nazwy i ikony usług należą do ich właścicieli.
+## Instalacja i aktualizacje
+
+1. Rozpakuj ZIP. Otwórz `brave://extensions/` albo `chrome://extensions/`.
+2. Włącz **Tryb programisty**, wybierz **Załaduj rozpakowane** i wskaż folder zawierający `manifest.json`.
+3. Odśwież stronę Google. Jeśli używasz starszego skryptu paska w Tampermonkey lub Stylusie, wyłącz go, żeby nie wyświetlały się dwa paski.
+
+**Przejście z 2.x na 0.0.1 jest ręczne.** Zastąp pliki w dotychczasowym folderze i przeładuj rozszerzenie. Nie odinstalowuj go, jeśli chcesz zachować ustawienia. Przycisk **Przywróć domyślne** zastosuje nowy układ i listę aplikacji, pozostawiając wybrany język.
+
+Seria publiczna zaczyna się od **0.0.1**. Kolejne wydania to **0.0.2**, **0.0.3** itd. W zakładce **Aktualizacje** można sprawdzić nowe paczki na żądanie. Rozszerzenie nie instaluje ich automatycznie.
+
+## Prywatność
+
+Ustawienia zapisują się w bieżącym profilu. Ikony usług są pobierane z `ssl.gstatic.com`. Po kliknięciu **Sprawdź na GitHubie** rozszerzenie odpytuje publiczne API GitHuba, bez logowania. Projekt jest niezależny od Google.
 
 <details>
-<summary>Suma SHA-256 paczki 2.2.2</summary>
+<summary>Suma SHA-256 paczki 0.0.1</summary>
 
-`f990c783a67783a48acd3df3b93f75d4a7749c02ae9d2e6c209892a4cab69d35`
+`942f9d06da3f30738daebd86627678f5bbea17572778aabdc238e29bdefe4ab6`
 
 </details>

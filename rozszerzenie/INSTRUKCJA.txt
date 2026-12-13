@@ -1,67 +1,17 @@
-﻿ARK • Pasek aplikacji Google 2.2.2
-Rozszerzenie dla komputerowych wersji Brave i Chrome
+ARK • Pasek aplikacji Google 0.0.1
 
-Nowości w wersji 2.2.2
+PL
+1. Rozpakuj ZIP. W Brave (brave://extensions/) lub Chrome (chrome://extensions/) włącz tryb programisty i wybierz „Załaduj rozpakowane”. Wskaż folder z manifest.json.
+2. Jeśli masz wcześniejszą wersję i chcesz zachować ustawienia, zastąp pliki w jej dotychczasowym folderze i kliknij „Przeładuj”; nie odinstalowuj rozszerzenia. Przejście z 2.x na 0.0.1 wykonaj ręcznie, bo zmienia się numeracja.
+3. Odśwież stronę główną Google. Kliknij ikonę ARK, by zmienić język w „Wygląd i menu”. „Przywróć domyślne” ustawia klasyczny pasek u góry z drugą belką ARK, zachowując wybrany język.
+4. Kliknij G i przewijaj drugą belkę strzałkami. Oryginalne menu nadal jest w nagłówku Google; można też przypisać je do przycisku na pasku.
+5. Kolejne ZIP-y: „Aktualizacje” → „Sprawdź na GitHubie”.
 
-1. Menu aplikacji i domyślny układ
+EN
+Extract the ZIP. In brave://extensions/ or chrome://extensions/, enable Developer mode, select Load unpacked and choose the folder containing manifest.json. From 2.x, replace the files in the original folder and reload the extension manually to keep your settings. Refresh Google, then pick English under Appearance & menu → Language. Click the G to open the second row, or select the original Google menu. Future ZIP updates are under Updates.
 
-• Domyślnie: Klasyczny 2011, na samej górze, wyrównanie do środka, ciemny motyw.
-• Ikony 24 px, tekst 12 px, odstęp między linkami 10 px, odstęp w pionie 0 px. Bez podkreślenia nazw i bez zawijania. Skróty otwierają się w bieżącej karcie.
-• Kolejność: Gmail, Dysk, Gemini, NotebookLM, YouTube | kolorowe G w kółku | Kalendarz, Mapy, Dokumenty, Tłumacz, Keep.
-• Kliknij ikonę ARK → „Menu i GitHub”, by niezależnie zmienić pozycję i ikonę przycisku. Zarówno G, jak i dziewięć kropek otwierają oryginalne menu Google. Gdy ukryjesz pasek lub usuniesz wszystkie skróty, wraca oryginalny przycisk.
-• Aktualizacja nie nadpisuje zapisanych ustawień. Aby zastosować cały nowy układ, kliknij „Przywróć domyślne”. Spowoduje to również przywrócenie domyślnej listy aplikacji.
+DE
+ZIP entpacken. In brave://extensions/ oder chrome://extensions/ den Entwicklermodus aktivieren, „Entpackte Erweiterung laden“ wählen und den Ordner mit manifest.json öffnen. Beim Wechsel von 2.x die Dateien im bisherigen Ordner manuell ersetzen und die Erweiterung neu laden, um die Einstellungen zu behalten. Google neu laden und unter Darstellung & Menü → Sprache „Deutsch“ wählen. Das G öffnet die zweite Leiste; alternativ lässt sich das Originalmenü auswählen. Weitere ZIP-Updates stehen unter Updates bereit.
 
-2. Aktualizacje z GitHuba
-
-• Wybierz „Sprawdź na GitHubie”. Dopiero wtedy rozszerzenie wysyła zapytanie do publicznego API GitHuba. Nie wymaga logowania ani tokena.
-• Wtyczka porównuje swoją wersję z numerami paczek ARK-Google-Pasek-X.Y.Z.zip z katalogu głównego gałęzi main w repozytorium https://github.com/Arkadiusz-87/ARK-Google-Pasek. Samo opublikowanie plików źródłowych lub wpisu w Releases nie wystarczy.
-• Gdy dostępna jest nowsza paczka, wybierz „Pobierz ZIP”. Nie zamykaj panelu do chwili przekazania pliku do pobrania. Rozszerzenie sprawdza długość pliku i jego identyfikator Git. Ta kontrola służy wykrywaniu uszkodzeń, nie zastępuje podpisu autora.
-• Rozpakuj ZIP do dotychczasowego folderu rozszerzenia, zastępując pliki. Sprawdź, czy manifest.json nadal znajduje się w tym samym katalogu. Nie twórz dodatkowego podfolderu.
-• Wróć do panelu ARK → Menu i GitHub → Jak zainstalować aktualizację? → Przeładuj rozszerzenie. Panel zostanie zamknięty. Na koniec odśwież stronę Google.
-• Jeśli przycisk nie działa lub panel jest niedostępny, użyj ikony odświeżania na karcie ARK w brave://extensions/ bądź chrome://extensions/.
-• Sprawdzanie odbywa się na żądanie. Wtyczka nie zastępuje plików na dysku i nie uruchamia pobranego kodu. W przypadku limitu zapytań lub problemu z siecią możesz skorzystać z odnośnika „Repozytorium”.
-
-Tryb klasyczny z wersji 2.1.0
-
-• Kliknij ikonę ARK → Wygląd i układ → Styl paska → Klasyczny 2011.
-• U góry strony zobaczysz wąski rząd niebieskich odnośników. Z lewej strony każdej nazwy znajduje się ikona aplikacji. Domyślne rozmiary to 13 px dla tekstu i 16 px dla ikon.
-• W trybie klasycznym możesz zmienić rozmiar tekstu (11–17 px), rozmiar ikon (12–24 px), odstępy między linkami oraz odstęp w pionie. Przełącznik „Podkreślaj nazwy aplikacji” pozwala zostawić podkreślenie tylko po najechaniu lub uzyskaniu fokusu.
-• Położenie i wyrównanie są zapisywane osobno dla obu stylów. Styl klasyczny ma dodatkową pozycję „Na samej górze”. Lista aplikacji, motyw, zawijanie i otwieranie w nowej karcie są wspólne.
-• Aby wrócić do poprzedniego widoku, wybierz „Kafelki”. Nie musisz resetować ustawień.
-
-Pierwsza aktualizacja z wersji 2.0.0 lub 2.1.0
-
-1. Rozpakuj nowy ZIP do tego samego folderu co poprzednia wersja i zastąp pliki. Plik manifest.json ma pozostać w tym samym miejscu.
-2. Wejdź na brave://extensions/ lub chrome://extensions/ i kliknij ikonę ponownego wczytania na karcie ARK. Nie odinstalowuj rozszerzenia.
-3. Odśwież stronę główną Google. Kafelki pozostają domyślne. Włącz „Klasyczny 2011” w panelu ARK.
-
-Pierwsza instalacja
-
-1. Rozpakuj cały ZIP do osobnego folderu, który zostanie na dysku.
-2. Jeśli używasz poprzedniej wersji, wyłącz w Tampermonkey skrypt „ARK – Google • Twoje ulubione”. W Stylusie możesz wyłączyć styl „ARK – Google • Pasek ulubionych”. Pozostałe skrypty i style mogą zostać włączone.
-3. W pasku adresu wpisz brave://extensions albo chrome://extensions.
-4. Włącz tryb programisty. Kliknij „Załaduj rozpakowane” i wskaż folder zawierający manifest.json. Nie wskazuj pojedynczego pliku.
-5. Otwórz menu rozszerzeń (ikona puzzla) i przypnij „ARK • Pasek aplikacji Google”.
-6. Odśwież https://www.google.com/ lub https://www.google.pl/ i kliknij ikonę ARK obok paska adresu.
-
-Obsługa
-
-• W zakładce „Wygląd i układ” wybierz położenie, wyrównanie i motyw. „Auto” korzysta z motywu systemowego.
-• W stylu „Kafelki” suwaki sterują rozmiarem ikon, szerokością pojedynczego skrótu, odstępem od wybranego elementu strony i zaokrągleniem. Pasek poszerza się wraz z liczbą aplikacji. Jeśli ikona jest za duża, skrót poszerzy się tak, aby ją pomieścić.
-• Na wąskim ekranie pasek można przewijać w poziomie. Aby podzielić go na kilka rzędów, włącz „Zawijaj do kolejnych rzędów”.
-• W „Aplikacjach” wpisz nazwę i wybierz + lub −. Wyczyść wyszukiwanie, aby przeciągać skróty lub zmieniać ich kolejność strzałkami. Pierwsza pozycja na liście jest pierwszą ikoną od lewej.
-• Ustawienia zapisują się automatycznie w bieżącym profilu przeglądarki. Rozszerzenie ma własną listę skrótów. Zmiany w menu dziewięciu kropek nie wpłyną na pasek.
-• Przycisk „Przywróć domyślne” po potwierdzeniu przywraca 10 aplikacji i początkowy wygląd.
-
-Gdy pasek się nie pojawia
-
-• Sprawdź, czy przełącznik w panelu jest włączony i na liście jest choć jedna aplikacja.
-• Wejdź na stronę główną Google. Pasek nie jest wyświetlany na stronie wyników ani na wewnętrznej stronie nowej karty przeglądarki.
-• Po instalacji lub przeładowaniu rozszerzenia odśwież otwartą stronę Google. Jeśli widzisz dwa paski, sprawdź, czy stary skrypt Tampermonkey jest wyłączony.
-• Ikony aplikacji pochodzą z arkusza Google na ssl.gstatic.com. Gdy nie da się go wczytać, widoczne będą inicjały. Zmiana układu strony lub pliku ikon przez Google może wymagać aktualizacji rozszerzenia.
-
-Aktualizacja i prywatność
-
-Przy kolejnej wersji zachowaj tę samą lokalizację folderu. Podmień zawartość, użyj przycisku ponownego wczytania na karcie rozszerzenia i odśwież Google. Odinstalowanie rozszerzenia może usunąć ustawienia.
-
-Rozszerzenie korzysta z lokalnej pamięci ustawień przeglądarki. Nie wymaga dostępu do historii, zakładek ani treści poczty. Nie zawiera reklam ani analityki. Nie wczytuje skryptów z sieci. Przy otwieraniu aplikacji obowiązują zwykłe ustawienia konta Google.
+FR
+Décompressez le ZIP. Dans brave://extensions/ ou chrome://extensions/, activez le mode développeur, puis chargez l’extension non empaquetée en sélectionnant le dossier contenant manifest.json. Pour conserver vos paramètres en passant de 2.x à 0.0.1, remplacez les fichiers dans le dossier existant puis rechargez l’extension. Actualisez Google et choisissez Français dans Apparence et menu → Langue. Cliquez sur G pour ouvrir la deuxième barre, ou sélectionnez le menu Google d’origine. Les prochains ZIP sont disponibles dans Mises à jour.

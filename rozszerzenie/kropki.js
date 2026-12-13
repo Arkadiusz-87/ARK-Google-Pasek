@@ -8,7 +8,9 @@ const ARKDots=(()=>{
     'a[role="button"][aria-label="Google apps"]',
     'button[aria-label="Aplikacje Google"]',
     'button[aria-label="Google apps"]',
-    'header a[role="button"][href*="/about/products"]'
+    '[aria-label="Google-Apps"][role="button"]','button[aria-label="Google-Apps"]',
+    '[aria-label="Applications Google"][role="button"]','button[aria-label="Applications Google"]',
+    'a[role="button"][href*="/about/products"]'
   ].join(',');
   const px=n=>Math.round(n)+'px';
   const variable=(el,key,val)=>{

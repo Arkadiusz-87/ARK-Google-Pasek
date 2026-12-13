@@ -44,12 +44,16 @@ const ARKUpdates=(()=>{
     if(hex(await crypto.subtle.digest('SHA-1',git))!==file.sha)throw new Error('bad');
     return data;
   }
-  function init() {
+  async function init() {
+    const key=ARKGoogle.key;
+    const saved=await chrome.storage.local.get(key).catch(()=>({}));
+    const lang=ARKGoogle.normalize(saved[key]).language;
+    const t=(key,params)=>ARKLang.pick(lang,key,params);
     const $=id=>document.getElementById(id);
     const current=chrome.runtime.getManifest().version;
     $('version').textContent='v'+current;
     let candidate=null;
-    const say=(msg,cls='')=>{$('result').textContent=msg;$('result').className=cls;};
+    const say=(msg,cls='')=>{$('result').textContent=t(msg);$('result').className=cls;};
     function failure(e){
       if(e.message==='bad')say('Plik różni się od wskazanego przez GitHub. Pobieranie przerwano.','error');
       else if(e.message==='limit')say('GitHub ograniczył liczbę zapytań. Spróbuj później.','error');
@@ -62,12 +66,12 @@ const ARKUpdates=(()=>{
         const file=newest(await get('/contents?ref=main'));
         if(!file){say('W katalogu głównym repozytorium nie ma poprawnej paczki ZIP.','error');return;}
         const cmp=compare(file.version,current);
-        if(cmp===0)say('Masz najnowszą opublikowaną wersję ('+current+').','ok');
-        else if(cmp<0)say('Masz wersję '+current+'. Najnowsza paczka na GitHubie to '+file.version+'. Zachowaj bieżącą wersję.','ok');
+        if(cmp===0)say(t('Masz najnowszą opublikowaną wersję ({current}).',{current}),'ok');
+        else if(cmp<0)say(t('Masz wersję {current}. Najnowsza paczka na GitHubie to {version}. Zachowaj bieżącą wersję.',{current,version:file.version}),'ok');
         else {
           candidate=file;
-          say('Dostępna wersja '+file.version+' ('+Math.ceil(file.size/1024)+' KB). Po pobraniu trzeba podmienić pliki.','ok');
-          $('download').textContent='Pobierz ZIP '+file.version;
+          say(t('Dostępna wersja {version} ({size} KB). Po pobraniu trzeba podmienić pliki.',{version:file.version,size:Math.ceil(file.size/1024)}),'ok');
+          $('download').textContent=t('Pobierz ZIP {version}',{version:file.version});
           $('download').hidden=false;
         }
       }catch(e){failure(e);}

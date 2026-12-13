@@ -47,15 +47,15 @@ const ARKGoogle = (() => {
   const byId = new Map(catalog.map(app=>[app.id, app]));
   const defaults = {
     enabled:true, apps:['gmail','drive','gemini','notebook','youtube','calendar','maps','docs','translate','keep'],
-    place:'bottom', align:'center', size:36, width:86, gap:16, radius:26, labels:true,
-    newTab:false, theme:'dark', wrap:false, dots:'center', dotsIcon:'google', layout:'classic',
-    classicSize:24, classicFont:12, classicSpace:10, classicGap:0,
-    classicPlace:'above', classicAlign:'center', underline:false
+    align:'center', size:36, width:86, gap:16, radius:26, labels:true,
+    newTab:false, theme:'dark', wrap:false, dots:'center', dotsIcon:'google', menuMode:'strip', language:'pl', layout:'classic',
+    classicSize:24, classicFont:11, classicSpace:0, classicGap:0,
+    classicAlign:'center', underline:true
   };
   const ranges = {size:[24,64],width:[56,136],gap:[0,120],radius:[0,48],
     classicSize:[12,24],classicFont:[11,17],classicSpace:[0,24],classicGap:[0,120]};
-  const choices = {dots:['native','start','center','end'],dotsIcon:['dots','google'],layout:['tiles','classic'],classicPlace:['above','top','middle','bottom'],
-    classicAlign:['left','center','right'],place:['top','middle','bottom'],align:['left','center','right'],theme:['dark','light','auto']};
+  const choices = {dots:['native','start','center','end'],dotsIcon:['dots','google'],menuMode:['native','strip'],language:ARKLang.languages,layout:['tiles','classic'],
+    classicAlign:['left','center','right'],align:['left','center','right'],theme:['dark','light','auto']};
   function normalize(value) {
     const raw = value && typeof value === 'object' ? value : {};
     const s = {...defaults, apps:defaults.apps.slice()};
@@ -71,11 +71,13 @@ const ARKGoogle = (() => {
     }
     return s;
   }
-  // Oba widoki mają własne położenie, wyrównanie i odstępy. Lista aplikacji jest wspólna.
+  // Widoki mają własne wyrównanie i odstęp. Położenie wynika ze stylu.
   function field(s, name) {
     if (s.layout!=='classic') return name;
-    return ({place:'classicPlace',align:'classicAlign',gap:'classicGap'})[name] || name;
+    return ({align:'classicAlign',gap:'classicGap'})[name] || name;
   }
+  const menuPosition=s=>s.menuMode==='strip' && s.dots==='native' ? 'center' : s.dots;
+  const canAlign=s=>s.layout!=='classic' || menuPosition(s)!=='center';
   function move(ids, from, to) {
     const arr = ids.slice();
     if (from>=0 && to>=0 && from<arr.length && to<arr.length) arr.splice(to,0,arr.splice(from,1)[0]);
@@ -107,5 +109,5 @@ const ARKGoogle = (() => {
     return el;
   }
   const key='arkGoogle2';
-  return {catalog,byId,defaults,normalize,ranges,field,move,icon,key};
+  return {catalog,byId,defaults,normalize,ranges,field,menuPosition,canAlign,move,icon,key};
 })();

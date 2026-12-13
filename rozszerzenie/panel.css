@@ -87,3 +87,10 @@ nav button{white-space:nowrap;font-size:12px;gap:5px}
 #more #result.error{color:#ffb5a9}
 #more #result.ok{color:var(--mint)}
 .dot-grid{width:17px;height:17px;background:radial-gradient(circle,var(--mint) 1.65px,transparent 1.9px) center / 33.333% 33.333%}
+
+#layout .settings-heading{display:flex;align-items:center;gap:8px;font-size:14px;margin:12px 0 6px}
+#layout .layout-note,#layout .menu-note{margin:5px 0 9px;line-height:1.45}
+#layout .appearance-details{margin:12px 0 4px;padding:8px 10px;border:1px solid var(--stroke);border-radius:8px;background:var(--pan)}
+#layout .appearance-details summary{cursor:pointer;color:var(--blue);font-weight:600}
+#layout .appearance-details[open] summary{margin-bottom:8px}
+#layout .appearance-details .segments{width:min(185px,58%)}
