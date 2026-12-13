@@ -62,6 +62,6 @@ Ustawienia zapisują się w bieżącym profilu. Ikony usług są pobierane z `ss
 <details>
 <summary>Suma SHA-256 paczki 0.0.1</summary>
 
-`942f9d06da3f30738daebd86627678f5bbea17572778aabdc238e29bdefe4ab6`
+`5e9bac1edd0bccae7717b8fd758c9788d1242091d527218273ad210ec9b29ea8`
 
 </details>
