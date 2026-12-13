@@ -1,9 +1,9 @@
 # ARK • Pasek aplikacji Google
 
 > [!NOTE]
-> **PL:** Ten projekt powstał na mój własny użytek, z pomocą AI. Nie testowałem go we wszystkich konfiguracjach. Udostępniam go bez gwarancji; korzystasz na własną odpowiedzialność.
+> **PL:** Projekt powstał na własny użytek metodą **vibe codingu z pomocą AI (ChatGPT)**. [ARK (Arkadiusz-87)](https://github.com/Arkadiusz-87) określa koncepcję, wygląd i działanie paska oraz zgłasza problemy; AI wspiera analizę i pisanie kodu. Projekt nie był testowany we wszystkich konfiguracjach. Jest udostępniany bez gwarancji; korzystasz na własną odpowiedzialność.
 >
-> **EN:** I built this project for my own use with help from AI. I haven’t tested it in every setup. It’s provided as-is, without warranty; use it at your own risk.
+> **EN:** This personal project was built through **vibe coding with AI (ChatGPT)**. [ARK (Arkadiusz-87)](https://github.com/Arkadiusz-87) defines the concept, look, and behavior of the bar and flags issues; AI helps with analysis and coding. The project hasn’t been tested in every setup. It’s provided as-is, without warranty; use it at your own risk.
 
 ![Wersja 2.2.0](https://img.shields.io/badge/wersja-2.2.0-22695d)
 ![Chrome i Brave](https://img.shields.io/badge/Chrome%20%2B%20Brave-Manifest%20V3-355379)
@@ -49,7 +49,3 @@ Projekt jest niezależny od Google. Nazwy i ikony usług należą do ich właśc
 `b9ee9173dfb4f8e164e5882027738d3faecf5dfe70f2ffa581979217f15c24df`
 
 </details>
-
-## O projekcie
-
-Pomysł i kierunek projektu: [Arkadiusz-87](https://github.com/Arkadiusz-87). Kod i dokumentacja powstały z pomocą ChatGPT.
