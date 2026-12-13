@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ARK • Pasek aplikacji Google",
+  "description": "Wybierz aplikacje, ustaw ich kolejność i dopasuj pasek do strony głównej Google.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "105",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "ARK • Ustawienia paska Google",
+    "default_popup": "panel.html",
+    "default_icon": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"}
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/", "https://www.google.com/?*", "https://www.google.com/webhp*",
+        "https://www.google.pl/", "https://www.google.pl/?*", "https://www.google.pl/webhp*"
+      ],
+      "js": ["wspolne.js", "pasek.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' https://ssl.gstatic.com; object-src 'none'; base-uri 'none'"
+  }
+}
